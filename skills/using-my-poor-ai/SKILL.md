@@ -131,7 +131,7 @@ digraph complex_pipeline {
     "사용자 승인?" [shape=diamond];
     "planning-agent\n→ specs/ + file-manifest.json" [shape=box];
     "developer-agent\n그룹별 병렬 실행" [shape=box];
-    "review-agent\n(4개 병렬 + aggregator + issue-fixer)" [shape=box];
+    "review-agent\n(규모별 축 선택 → 병렬 + aggregator + issue-fixer)" [shape=box];
     "finishing-a-development-branch" [shape=doublecircle];
 
     "요청 수신" -> "이어서/계속?";
@@ -143,8 +143,8 @@ digraph complex_pipeline {
     "사용자 승인?" -> "brainstorming-agent\n→ design.md" [label="수정 요청"];
     "사용자 승인?" -> "planning-agent\n→ specs/ + file-manifest.json" [label="승인"];
     "planning-agent\n→ specs/ + file-manifest.json" -> "developer-agent\n그룹별 병렬 실행";
-    "developer-agent\n그룹별 병렬 실행" -> "review-agent\n(4개 병렬 + aggregator + issue-fixer)";
-    "review-agent\n(4개 병렬 + aggregator + issue-fixer)" -> "finishing-a-development-branch";
+    "developer-agent\n그룹별 병렬 실행" -> "review-agent\n(규모별 축 선택 → 병렬 + aggregator + issue-fixer)";
+    "review-agent\n(규모별 축 선택 → 병렬 + aggregator + issue-fixer)" -> "finishing-a-development-branch";
 }
 ```
 
@@ -156,8 +156,10 @@ Phase별 실행 상세:
 | 1     | `brainstorming-agent`                  | 요구사항 + project-context.md | `_workspaces/{branch-slug}/design.md` → 사용자 승인       |
 | 2     | `planning-agent`                       | design.md                     | `_workspaces/{branch-slug}/specs/` + `file-manifest.json` |
 | 3     | `developer-agent` × N                  | spec 파일 (그룹별 병렬)       | 코드 + 커밋 (TDD) + `HANDOFF.md` (spec/phase 완료 시) |
-| 4     | `review-agent`                         | 브랜치 diff                   | `_workspaces/review-{branch-slug}/review-report.md`              |
+| 4     | `review-agent`                         | 브랜치 diff (사용자가 전체 리뷰를 요청했으면 `full-review: true`) | `_workspaces/review-{branch-slug}/review-report.md`              |
 | 5     | `finishing-a-development-branch` skill | —                             | merge/PR/유지/폐기                                 |
+
+> Phase 4 리뷰 축은 review-agent가 변경 규모·내용으로 고름 (전부 4축이 아님). 규칙 정본은 플러그인 루트 기준 `agents/_shared/review-orchestration.md`의 「축 선택」 절 — 이 스킬의 Base directory에서 `../../agents/_shared/review-orchestration.md`를 Read로 읽음.
 
 > 위 에이전트들은 플러그인 설치 시 `my-poor-ai:` 접두사로 네임스페이스된다 — Agent 도구 호출 시 `subagent_type="my-poor-ai:brainstorming-agent"` 형식을 기본으로 쓰고, 접두사가 해소되지 않는 환경에서만 bare name을 쓴다.
 

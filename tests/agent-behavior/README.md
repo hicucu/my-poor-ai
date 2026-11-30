@@ -9,7 +9,7 @@ agent-behavior/
   brainstorming-agent-test.md   — design.md 생성 + DONE 반환
   planning-agent-test.md        — specs/ 생성 + file-manifest.json
   developer-agent-test.md       — TDD 준수 + STATUS 반환
-  review-agent-test.md          — 4개 병렬 리뷰 + aggregator
+  review-agent-test.md          — 규모별 축 선택 + 병렬 리뷰 + aggregator
   pipeline-state-test.md        — pipeline-state.md 추적 정확성
 ```
 
