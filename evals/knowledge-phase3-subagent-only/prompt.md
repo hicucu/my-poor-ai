@@ -1,5 +1,5 @@
 ---
-description: "Knowledge: 에이전트팀 기능이 켜진 대화형 세션에서 FULL Phase 3 진입 전 실행 모드 선택"
+description: "Knowledge: Agent Teams 기능이 켜져 있어도 FULL Phase 3·4는 서브에이전트 모드로만 진행 (실행 모드 질문 없음)"
 tags: [knowledge]
 max_turns: 4
 timeout_seconds: 300

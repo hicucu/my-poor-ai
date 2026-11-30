@@ -59,7 +59,6 @@ Codex에는 SessionStart 훅이 없으므로, 전역 지침 파일 `~/.codex/AGE
 - 버그, 테스트 실패, 예상과 다른 동작: `my-poor-ai:systematic-debugging` 후 `my-poor-ai:verification-before-completion`을 사용한다.
 - 작고 명확한 코드 변경: `my-poor-ai:test-driven-development` 후 `my-poor-ai:verification-before-completion`을 사용한다.
 - 새 기능, 다중 파일 변경, 설계 판단, 외부 의존성 또는 모호한 요구사항: `my-poor-ai:brainstorming` → `my-poor-ai:writing-plans` → `my-poor-ai:subagent-driven-development` → `my-poor-ai:requesting-code-review` → `my-poor-ai:finishing-a-development-branch` 순서를 따른다.
-  - Claude Code Agent Teams(`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`)가 켜진 대화형 세션이면 구현 전에 서브에이전트 / 에이전트팀 모드를 사용자에게 묻고, 아니면 묻지 않고 서브에이전트 모드를 쓴다.
 - 새 프로젝트이며 기술 스택·접근법이 정해지지 않은 경우: `my-poor-ai:which-way-should-i-go`를 먼저 사용한다.
 
 ## 작업 규칙
@@ -123,7 +122,7 @@ my-poor-ai는 자신의 규율을 스스로에게도 적용함:
 
 - **push마다 CI 검증** — `validate-agents.mjs`가 90+ 마크다운 파일의 frontmatter 계약(name/model/도구 화이트리스트), 참조 해소, 코드펜스 균형, 스킬 색인 등록을 검사; `generate-codex-agents.mjs --check`가 에이전트 정의 16개와 Codex 미러 간 드리프트를 차단
 - **행동 테스트** — 스킬은 실제 에이전트 대상 RED–GREEN–PRESSURE 실행으로 검증됨; 워크트리 격리 스킬은 **50/50 실행 무실패** 기록 (GREEN 20 + PRESSURE 20 + 전체 스킬 텍스트 10)
-- **적대적 압박 시나리오를 eval로 실행** — `evals/`에 `claude plugin eval` 케이스 66개(트리거·스킬 지식·압박)가 있음. 압박 케이스는 플러그인 있음·없음을 함께 실행해, 규율 스킬이 시간 압박·매몰 비용·권위 압박(에이전트가 지름길을 합리화하는 바로 그 조건)에서 버티는지 RED 기준과 GREEN 결과를 한 번에 기록함. GitHub Actions에서는 수동 `evals` 워크플로로 실행함
+- **적대적 압박 시나리오를 eval로 실행** — `evals/`에 `claude plugin eval` 케이스 67개(트리거·스킬 지식·압박)가 있음. 압박 케이스는 플러그인 있음·없음을 함께 실행해, 규율 스킬이 시간 압박·매몰 비용·권위 압박(에이전트가 지름길을 합리화하는 바로 그 조건)에서 버티는지 RED 기준과 GREEN 결과를 한 번에 기록함. GitHub Actions에서는 수동 `evals` 워크플로로 실행함
 
 ## 저장소 구조
 
