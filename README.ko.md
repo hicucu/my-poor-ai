@@ -43,6 +43,8 @@ AI 코딩 에이전트는 빠르지만 규율이 없음: 근본 원인 대신 �
 
 등록 절차 없음. 플러그인이 활성화되어 있으면 플러그인 자체의 `SessionStart` 훅(`hooks/hooks.json`)이 매 세션 시작(신규 세션, `--resume` / `/resume`, `/clear`, `/compact`, `/fork`)마다 압축 라우팅 블록을 주입함. 요청 분류에 필요한 것만 담기며, `using-my-poor-ai` 스킬 전문은 Skill 도구로 필요할 때 로드됨.
 
+주입 여부는 `/config`의 **Session router** 항목(또는 `/plugin` → Installed → my-poor-ai → Configure options)에서 켜고 끔. 기본값은 켬. 끄면 세션 시작 주입만 빠지고, 스킬은 요청에 맞으면 계속 로드되며 `/my-poor-ai:my-poor-ai`로 파이프라인에 명시 진입 가능함.
+
 > **6.0.0 이하에서 업그레이드하는 경우**: 이전 릴리스의 `/my-poor-ai:setup`은 이 훅을 버전 고정 플러그인 캐시 경로로 `~/.claude/settings.json`에 복사했음. 플러그인 자체 훅이 이미 실행되므로 그 사본은 중복이며, 다음 플러그인 업데이트 때 사라지는 캐시 디렉토리를 가리킴. `~/.claude/settings.json`의 `hooks.SessionStart`에서 `my-poor-ai` 항목을 삭제할 것.
 
 #### Codex

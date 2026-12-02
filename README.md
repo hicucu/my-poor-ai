@@ -43,6 +43,8 @@ The plugin applies its workflow at the start of every session. What you need to 
 
 Nothing to register. While the plugin is enabled, its own `SessionStart` hook (`hooks/hooks.json`) injects a compact routing block at every session start — new session, `--resume` / `/resume`, `/clear`, `/compact`, `/fork`. The block carries only what request classification needs; the full `using-my-poor-ai` skill loads on demand through the Skill tool.
 
+Turn the injection on or off with the **Session router** row in `/config` (or `/plugin` → Installed → my-poor-ai → Configure options). It defaults to on. Turning it off drops only the session-start injection: skills still load when a request matches, and `/my-poor-ai:my-poor-ai` still enters the pipeline explicitly.
+
 > **Upgrading from 6.0.0 or earlier?** Earlier releases offered `/my-poor-ai:setup`, which copied this hook into `~/.claude/settings.json` with a version-pinned plugin-cache path. That copy is redundant — the plugin's own hook already runs — and it points at a cache directory that disappears on the next plugin update. Delete the `my-poor-ai` entry under `hooks.SessionStart` in `~/.claude/settings.json`.
 
 #### Codex

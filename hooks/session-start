@@ -3,6 +3,12 @@
 
 set -euo pipefail
 
+# session_router 플러그인 옵션(/config)이 꺼져 있으면 아무것도 출력하지 않음.
+# 옵션을 저장한 적 없으면 변수가 없음 — 기본값(켬)으로 취급하므로 "false"만 검사.
+if [ "${CLAUDE_PLUGIN_OPTION_SESSION_ROUTER:-}" = "false" ]; then
+  exit 0
+fi
+
 # Determine plugin root directory
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"

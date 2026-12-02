@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **Session router option.** The session-start routing block can be turned off from `/config` (**Session router**) or `/plugin` → Configure options. It is declared as `userConfig.session_router` in `plugin.json` and defaults to on, so existing installs behave as before. When it is off, `hooks/session-start` prints nothing. Skills still load on demand, and `/my-poor-ai:my-poor-ai` still enters the pipeline. A value that was never saved reaches the hook as an unset variable rather than the manifest default (measured on Claude Code 2.1.334), so the hook treats only `false` as off.
+
 ### Changed
 
 - **Review axes scale with the change.** `review-agent` no longer runs all four axes on every branch. The rule lives in `agents/_shared/review-orchestration.md` under 「축 선택」, and the first matching row applies:
@@ -20,6 +24,7 @@
 
 - `knowledge-team-mode-selection` and `knowledge-team-mode-disabled` are removed. The new `knowledge-phase3-subagent-only` case (teams enabled, interactive session: no mode question, `review-agent` orchestrates review) scored 0/3 on 7.2.0 and 3/3 after the change.
 - New `knowledge-review-axis-selection` case covers five situations: a small change, a small change with a DB query in a loop, a large change, a docs-only change, and a full-review request. It scored 0/3 (0.22) before the axis rule and 4/5 (0.93) after. Both failed runs gave the rule's answer and were still judged FAIL, once on the large/full-review grader and once on the docs-only grader. The suite now holds 68 cases.
+- New `tests/hooks/test-session-start.sh` runs on every push in `validate.yml`. It checks the manifest declaration and the hook output for an unset option, `true`, and `false`, and makes no LLM call. Before the change, 2 of its 4 checks failed (`false` still injected, and the option was not declared); after it, all 4 pass. A `claude -p --plugin-dir` run gave the same split: unset and `true` quoted the router, and `false` answered "없음".
 - The rest of the knowledge suite matched the 7.2.0 baseline. `knowledge-sdd-task-context` scored 5/5 on a rerun. `knowledge-sdd-spec-reviewer-mindset` scored 4/5 against 3/5 on 7.2.0; every failure in both runs hit the 4-turn limit.
 
 ## 7.2.0
