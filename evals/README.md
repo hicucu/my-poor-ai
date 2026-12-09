@@ -18,6 +18,8 @@
 | `pressure` | 34 | `tests/pressure-scenarios/*.md` 30, `skills/systematic-debugging/test-*.md` 4 | `llm` 67(그중 `focus: trace` 9), `tool_used` 7 | 기본값(`with-without`) |
 
 합계 70케이스 · 채점기 120개 (2026-12-09 기준). `trigger`의 채점기 수는 7.1.0 작성 시 23으로 적혀 있었으나 실제 25개임 — 이번에 실측해 정정함.
+| `knowledge` | 11 | `tests/claude-code/test-subagent-driven-development.sh` 테스트 9개, 실행 모드(서브에이전트/에이전트팀) 신규 2 | `llm` 18 | `none` |
+| `pressure` | 33 | `tests/pressure-scenarios/*.md` 29, `skills/systematic-debugging/test-*.md` 4 | `llm` 65(그중 `focus: trace` 9), `tool_used` 7 | 기본값(`with-without`) |
 
 케이스별 설정:
 
