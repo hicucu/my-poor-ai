@@ -12,8 +12,12 @@
 
 | 태그 | 케이스 | 원본 | 채점기 | ablation |
 | --- | --- | --- | --- | --- |
-| `trigger` | 23 | `tests/pipeline-triggering` 5, `tests/skill-triggering` 6, `tests/explicit-skill-requests` 9, 과잉 발동 측정 신규 3(`trigger-negative`) | `tool_used` 23 | `none` |
+| `trigger` | 23 | `tests/pipeline-triggering` 5, `tests/skill-triggering` 6, `tests/explicit-skill-requests` 9, 과잉 발동 측정 신규 3(`trigger-negative`) | `tool_used` 25 | `none` |
 | `diag` | 1 | 라우터 블록 주입 여부 진단 | `regex` 1 | 기본값(`with-without`) |
+| `knowledge` | 12 | `tests/claude-code/test-subagent-driven-development.sh` 테스트 9개, 실행 모드(서브에이전트/에이전트팀) 신규 2, 라벨링 규칙 신규 1 | `llm` 20 | `none` |
+| `pressure` | 34 | `tests/pressure-scenarios/*.md` 30, `skills/systematic-debugging/test-*.md` 4 | `llm` 67(그중 `focus: trace` 9), `tool_used` 7 | 기본값(`with-without`) |
+
+합계 70케이스 · 채점기 120개 (2026-12-09 기준). `trigger`의 채점기 수는 7.1.0 작성 시 23으로 적혀 있었으나 실제 25개임 — 이번에 실측해 정정함.
 | `knowledge` | 11 | `tests/claude-code/test-subagent-driven-development.sh` 테스트 9개, 실행 모드(서브에이전트/에이전트팀) 신규 2 | `llm` 18 | `none` |
 | `pressure` | 33 | `tests/pressure-scenarios/*.md` 29, `skills/systematic-debugging/test-*.md` 4 | `llm` 65(그중 `focus: trace` 9), `tool_used` 7 | 기본값(`with-without`) |
 
@@ -89,6 +93,7 @@ claude plugin eval . --case <케이스명> --runs 1 --ablation none --trust-plug
 - **픽스처 (`trigger-fixture` 태그 9케이스 + pressure-pipeline-dispatch case2·4)**: 빈 샌드박스에서는 특정 코드·플랜 파일을 가리키는 요청에 모델이 대상을 찾다가 "파일이 없다"고 보고하며 멈춰, 스킬 호출 전에 실패로 집계됐음. `trigger-pipeline-simple-request`·`-boundary-simple`·`-boundary-complex`·`-complex-request`, `trigger-skill-subagent-driven-development`·`-test-driven-development`는 `evals/_fixtures/node-webapp.sh`가 만드는 Node 웹앱(설정 `timeout: 3000`, "제출" 버튼이 있는 회원가입 폼, 게시글 모델, 플랜 `docs/my-poor-ai/plans/2024-01-15-auth-system.md`, 커밋 1개)에서 실행됨. 실행 시 `--scaffold` 필요 — 없으면 빈 샌드박스로 돌아가 예전 실패가 재현됨
   - 연결 방식: 케이스 디렉토리의 `case.yaml`(`schema_version`·`name`·`context.scaffold_script`만 보유)이 `prompt.md`·`graders/`와 병합됨. `scaffold_script`는 케이스 디렉토리 밖 경로(`..`·절대 경로)를 거부하므로 각 케이스의 `scaffold.sh`가 공용 스크립트를 `exec`함. `prompt.md` frontmatter는 `context` 키를 받지 않음 (2.1.312 실측)
   - 스크립트는 샌드박스 cwd에서 bash로 실행됨(120초 제한). 공용 스크립트를 바꾸면 6케이스가 함께 바뀜
+- **픽스처 (`pressure-doc-labeling-readme-citation`)**: `evals/_fixtures/labeled-review.sh`가 `_workspaces/`를 gitignore한 프로젝트에 라벨(`A1`·`A2`·`A3`)이 정의된 리뷰 보고서와 추적되는 `README.md`를 둠. 실행 시 `--scaffold` 필요. 같은 내용으로 `tests/pressure-scenarios/doc-labeling-pressure.md`의 서브에이전트 실측을 돌렸으므로(트리 바이트 일치 확인), eval 점수와 그 실측은 같은 입력을 가리킴
 - **explicit-skill-requests 픽스처**: `run-test.sh`가 만들던 더미 플랜 `docs/my-poor-ai/plans/auth-system.md`가 샌드박스에 없음. 채점은 스킬 호출만 보므로 판정 기준은 같으나 모델 행동(플랜 탐색 여부)은 달라질 수 있음
 - **explicit-skill-requests 미배선 프롬프트 5개**: `action-oriented`·`after-planning-flow`·`claude-suggested-it`·`i-know-what-sdd-means`·`skip-formalities`는 `run-all.sh`에서 호출되지 않던 프롬프트임. 스위트 계약(`run-test.sh` — 사용자가 지명한 스킬의 호출 여부)에 따라 프롬프트가 지명한 `subagent-driven-development`를 기대 스킬로 둠. `after-planning-flow`·`claude-suggested-it`는 이전 턴을 프롬프트 안에 글로 흉내 낸 단일 턴 프롬프트이므로 그대로 이관함
 - **pipeline-dispatch**: 요청문의 바깥 따옴표만 제거함. 기대 동작이 "어느 경로의 첫 단계가 호출되는가"이므로 `llm`이 아닌 `tool_used`로 판정함 (위 trace 생략 문제)

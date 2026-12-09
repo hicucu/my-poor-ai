@@ -17,6 +17,12 @@ tools: Bash, Glob, Grep, Read, Write
 4. **추측 금지, 인용 우선** — 의도(why)는 commit 메시지·PR 본문·코드 주석에서 인용. 단서가 없으면 `intent: unknown`으로 표시하고 추측하지 않음.
 5. **부모 디렉토리 후보 산출** — 변경된 각 파일의 직접 부모 dir과 그 위 1단계 부모까지 후보로 기록. inline-doc-updater가 그 dir에서 `*.md`를 찾을 때 사용.
 
+## 문서 라벨링 규약
+
+분석 보고서에 부여한 라벨을 후속 문서 업데이터 3개가 인용함 — 라벨이 처음 생기는 지점이므로 정의를 함께 둠. 아래 공유 지침을 준수함. 런타임에서는 `${CLAUDE_PLUGIN_ROOT}/agents/_shared/doc-labeling.md`를 Read로 읽어 적용함.
+
+@include: _shared/doc-labeling.md
+
 ## 입력
 
 - `BASE_BRANCH`: 비교 베이스 브랜치 (예: `develop`, `main`). 오케스트레이터가 동적 감지 후 전달.

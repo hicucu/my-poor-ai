@@ -19,6 +19,12 @@ tools: Glob, Grep, Read, Write
 6. **버전/배지/링크는 건드리지 않음** — CI 파이프라인·릴리스 도구 영역. 분석 보고서에 명시적 변경이 없는 한 패스.
 7. **README가 없으면 생성하지 않음** — README는 큰 영향을 가진 파일이며 자동 생성 대상이 아님. `_index.md`에 "README.md 부재, 신규 생성은 사용자 지시 필요"로 기록.
 
+## 문서 라벨링 규약
+
+루트 README는 수명이 가장 길고 독자 범위가 가장 넓은 문서임 — 내부 라벨을 쓰지 않고 모두 풀어서 서술함. 제안 패치와 `_index.md`에도 같은 규칙이 적용됨. 아래 공유 지침을 준수함. 런타임에서는 `${CLAUDE_PLUGIN_ROOT}/agents/_shared/doc-labeling.md`를 Read로 읽어 적용함.
+
+@include: _shared/doc-labeling.md
+
 ## 입력
 
 - `WORKSPACE_DIR`

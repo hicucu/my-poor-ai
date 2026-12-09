@@ -2,7 +2,7 @@
 
 **English** | [한국어](README.ko.md)
 
-21 skill directories. Each skill's `SKILL.md` frontmatter `description` is the actual trigger condition; this page is a quick index grouped by development phase. See `skills/writing-skills/` before editing any of these.
+22 skill directories. Each skill's `SKILL.md` frontmatter `description` is the actual trigger condition; this page is a quick index grouped by development phase. See `skills/writing-skills/` before editing any of these.
 
 Two kinds live here, and the difference is who starts them:
 
@@ -49,6 +49,7 @@ Both are the same file format. Claude Code merged custom commands into skills, s
 | Skill | What it does |
 | --- | --- |
 | [`sync-docs-from-diff`](sync-docs-from-diff/) | Analyzes a branch diff to propose README/docs/inline doc updates, applied only after user review. |
+| [`doc-labeling-rules`](doc-labeling-rules/) | Keeps labels (`A1`, `REQ-3`, `#4`) resolvable — defined before use, quoted with their content, and never carried into a tracked document from an untracked one. `agents/_shared/doc-labeling.md` is the agent-facing checklist of the same rules, so change them together. |
 | [`preventing-github-actions-loops`](preventing-github-actions-loops/) | Detects and prevents self-triggering GitHub Actions workflow cycles. |
 
 ## Meta
