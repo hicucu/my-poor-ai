@@ -1,7 +1,7 @@
 # my-poor-ai 라우터
 
 세션 시작 시 주입되는 최소 라우팅 블록임. 판단에 필요한 것만 담음.
-경로가 정해진 뒤의 상세(Phase 계약, 부분 재실행, 병렬 그룹화, 전체 위험 신호 표)는
+경로가 정해진 뒤의 상세(Phase 계약, 부분 재실행, 병렬 그룹화)는
 `my-poor-ai:using-my-poor-ai` 스킬을 호출하면 로드됨.
 
 ## 지침 우선순위
@@ -46,6 +46,8 @@
 | **SIMPLE** | GOAL.md 작성 | `my-poor-ai:test-driven-development` → `my-poor-ai:verification-before-completion` |
 | **FULL** | `project-context` (Phase 0, 24h 캐시) | `brainstorming-agent` → 사용자 승인 → `planning-agent` → `developer-agent` → `review-agent` → `finishing-a-development-branch` |
 
+**사소한 수정 예외**: 결과가 자명하고 동작이 바뀌지 않는 수정(문구·오타·설정값 교체)은 TDD 없이 바로 고치고 결과를 확인함. 동작이 바뀌는 수정은 한 줄이어도 SIMPLE 절차를 따름.
+
 > FULL의 Phase 0은 `project-context`임 — `brainstorming-agent`는 Phase 1임. 상세 계약은 `using-my-poor-ai` 호출.
 
 에이전트는 `my-poor-ai:` 접두사로 네임스페이스됨 (`subagent_type="my-poor-ai:brainstorming-agent"`). 접두사가 해소되지 않는 환경에서만 bare name 사용.
@@ -76,4 +78,4 @@ SIMPLE·DEBUG 진입 직후 목표와 성공 기준을 `_workspaces/{branch-slug
 | "스킬은 과도해" / "이것 하나만 먼저" | 단순한 것도 복잡해짐. 무엇을 하기 전에 확인함 |
 | "그 의미를 알고 있어" | 개념을 아는 것 ≠ 스킬 사용. 호출함 |
 
-전체 표(12행)와 스킬 유형·우선순위는 `my-poor-ai:using-my-poor-ai`에 있음.
+스킬 유형·우선순위는 `my-poor-ai:using-my-poor-ai`에 있음.

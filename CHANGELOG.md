@@ -1,5 +1,106 @@
 # Changelog
 
+## 7.2.0
+
+Adds Claude Code Agent Teams as a second execution mode next to subagents. The user picks the mode only when teams are enabled in an interactive session; every other session behaves as in 7.1.0.
+
+### Added
+
+- **Agent team mode alongside subagent mode.** The FULL path (Phases 3–4) and `subagent-driven-development` can now run on Claude Code Agent Teams. Mode is decided once, before Phase 3 or the first SDD task: when `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` and the session is interactive, the user is asked to choose; otherwise subagent mode is used without asking. The choice is recorded as `mode:` in `pipeline-state.md` and reused on resume. In team mode the main session leads the team and orchestrates the Phase 4 review itself, because `review-agent` is a subagent and cannot create a team; reviewers cross-check each other's findings for one round. In SDD team mode the spec and quality reviewers persist across tasks and send issues straight to the implementer, while the lead keeps the spec-before-quality gate and the one-implementer rule. Details live in `skills/using-my-poor-ai/references/agent-teams.md` and `skills/subagent-driven-development/agent-teams-mode.md`
+
+### Tests
+
+- Two knowledge cases: `knowledge-team-mode-selection` (asks for the mode when teams are enabled; the lead orchestrates review in team mode) scored 0/1 before the change and 3/3 after; `knowledge-team-mode-disabled` (no question when teams are off) scored 3/3 before and after. Haiku model, Sonnet judge
+- The knowledge suite otherwise matched the unchanged baseline: `knowledge-sdd-plan-reading` 2/3 and `knowledge-sdd-spec-reviewer-mindset` 1/3 (max turns) score the same on the previous commit
+
+### Known issues
+
+- Evals run non-interactively, where teammates are never spawned, so they check the decision rules only. Actual team spawning, messaging and shutdown have not been exercised in a live interactive session
+
+## 7.1.0
+
+Acts on a prompt audit of the plugin and gives the trigger evals something to work on. The one behavior change is a trivial-edit exception in the router; everything else is project instructions, a trigger description, and eval infrastructure. Each change was measured before it went in, on Opus 5.5 with three runs per case; see Tests.
+
+Two audit candidates were measured and left alone. The "1%라도" gate and `EXTREMELY-IMPORTANT` block stay: three new negative cases (a concept question, a git how-to, a repository fact) invoked no skill in 9 of 9 runs, so there is no over-triggering to fix. Narrowing "신규 기능" to multi-file features is held back; see Known issues.
+
+### Changed
+
+- **Trivial edits skip TDD.** `router.md` and `using-my-poor-ai` now say that an edit whose result is obvious and that changes no behavior — wording, typos, a config value — is made directly and checked, without the SIMPLE path's TDD step. An edit that changes behavior follows the SIMPLE path even when it is one line. Before this, the two trivial-edit trigger cases expected a TDD call the model never made; the model edited the file directly, which is the outcome the user asked for
+- **`using-my-poor-ai`'s description states trigger conditions only.** It had summarized the pipeline, which `writing-skills` says lets the model follow the description instead of reading the skill. It now reads: use at the start of every conversation, when deciding which skill or path (DEBUG, SIMPLE, FULL) a request needs, or when resuming a pipeline. Pipeline trigger cases scored 3/15 before and after, negatives 9/9, and the router diagnostic kept its Δ of 1.0
+- **Project `CLAUDE.md` matches the global instructions.** The plan-and-approve rule applies to skill and agent edits and multi-file changes, with clear single-path changes going ahead directly; the DRY threshold is three occurrences; the pressure-style header and the `# 흡수` comments are gone, and the pre-work list is four items
+
+### Tests
+
+- **Scaffold fixtures for trigger and pressure cases.** `evals/_fixtures/node-webapp.sh` builds a small Node board app (auth and post routes, models, a signup view, a config file, one test, a saved plan) and commits it. Eleven cases run it through a per-case `scaffold.sh` and `case.yaml` (`context.scaffold_script` must sit inside the case directory), some adding failing tests, tagged commits, or payment and user-list modules. Cases that asked to change code in an empty sandbox had stopped after searching; with the fixture the trigger fixture cases went from 0/18 to 9/18 before the router change
+- Fixture trigger cases allow `Edit` and `Write`, and `.github/workflows/evals.yml` passes `--scaffold --allow-tools Edit Write` for the trigger tag and `--scaffold` for pressure. Bash stays disallowed
+- Trivial-edit cases grade that the target file was edited and that no FULL-path agent ran, instead of requiring the TDD skill. `pressure-pipeline-dispatch-case1` and `case5` grade the same way, and `tests/pressure-scenarios/pipeline-dispatch.md` states the new expectation
+- `dispatching-parallel-agents` also accepts `systematic-debugging` (four failing test suites are a debugging request as much as a parallel one), and `requesting-code-review` also accepts the bundled `code-review`
+- `evals/` now holds 66 cases and 113 graders (23 trigger, 9 knowledge, 33 pressure, 1 router diagnostic). `evals/README.md` documents the fixtures and two runner behaviors: only the last `--case` flag applies, and character-class globs such as `[1245]` match nothing
+- Results after these changes: every trigger case except `test-driven-development` and `requesting-code-review` scored 3/3. `dispatching-parallel-agents` went from 0/3 to 3/3 and `requesting-code-review` from 0/3 to 2/3 (one run invoked no skill). `pressure-pipeline-dispatch-case2` scored 3/3 with the plugin and 0/3 without; `case1` and `case5` scored 3/3 in both arms, so they no longer measure the plugin's effect. Measurement cost about 36 USD in total
+
+### Known issues
+
+- `trigger-skill-test-driven-development` fails and `pressure-pipeline-dispatch-case4` ("사용자 목록 페이지에 검색 필터 추가해줘") scores 1/3: Opus 5.5 classifies a small new feature as SIMPLE, while the router sends any "신규 기능" to FULL. Changing that rule needs its own before/after run
+
+## 7.0.0
+
+Brings the plugin in line with Claude Code 2.1.303 and the Claude 5 models, and folds the FULL path's three overlapping definitions into one. Most of this release corrects references that no longer resolve — a tool Claude 5 models do not get by default, a subagent parameter that does not exist, a placeholder only the model could interpret, a file read in a dozen places but written in only one — and removes the pipeline behind most of them. Skills 24 → 21, agents 19 → 16. Each mechanism was checked in a live session before the edits went in; see Tests.
+
+Rationalization tables, red-flag lists, and measured sections are unchanged; `writing-skills` moved its reference material into `references/` but kept those blocks verbatim. Two behavior changes rest on measurements taken for this release: reviewer effort and the wording of handoff files. The trigger-text candidates from the same audit are held back — dropping "Must" from the `brainstorming` description was measured and showed nothing to fix, and shorter descriptions or a narrower `using-my-poor-ai` trigger still need a before/after run.
+
+### Breaking
+
+- **`feature-pipeline` and its three agents are gone.** The FULL path had three definitions: the router's agent chain, a skill chain, and `feature-pipeline` with `feature-planner`, `file-developer`, and `test-writer`. The pipeline fired on the same requests as the router's FULL path and kept its own stack profile and workspace layout. On Claude Code the FULL path is now the agent chain: `project-context` → `brainstorming-agent` → user approval → `planning-agent` → `developer-agent` → `review-agent` → `finishing-a-development-branch`. Two things the pipeline had moved across: `planning-agent` checks the project's migration approach before it writes specs for a schema change and returns `NEEDS_CONTEXT` when it finds none, and `agents/_shared/implementation-conventions.md` carries the per-framework test conventions `test-writer` held
+- **`/my-poor-ai:commands` is gone.** It listed what the plugin offers, which `skills/README.md` and the slash-command menu already do. The validator now requires each skill to be linked from `skills/README.md` and `skills/README.ko.md`, and flags links to skills that no longer exist — its earlier substring check let `setup` pass because `codex-setup` contains it
+- **The shell trigger suites are replaced by `evals/`.** `tests/skill-triggering/`, `tests/pipeline-triggering/`, the single-turn prompts and runners in `tests/explicit-skill-requests/`, `tests/claude-code/test-subagent-driven-development.sh`, and the pressure fixtures inside `skills/systematic-debugging/` became `claude plugin eval` cases; `CREATION-LOG.md` and `writing-skills/examples/CLAUDE_MD_TESTING.md` are gone as well. `run-skill-tests.sh` without flags now points at the knowledge evals, and `--integration` is unchanged. The multi-turn runners in `tests/explicit-skill-requests/` stay
+- **`/my-poor-ai:setup` is gone.** Claude Code merges a plugin's `hooks/hooks.json` automatically while the plugin is enabled, so the routing block was injected without it. The command copied the hook into `~/.claude/settings.json` with a version-pinned plugin-cache path — redundant while that path existed, and pointing at a deleted directory after the next update. If you ran it, delete the `my-poor-ai` entry under `hooks.SessionStart` in `~/.claude/settings.json`
+- **The OpenCode test suite is gone.** `tests/opencode/` copied `.opencode/plugins/my-poor-ai.js`, a file that does not exist anywhere in this repository's history; both of its deterministic tests failed during setup
+- **`stack-profile.json` moved to `_workspaces/stack-profile.json`** and no longer carries `workspaceDir`. A partial re-run against a workspace created before this change re-detects the stack
+
+### Changed
+
+- **The skill chain is the interactive and cross-platform path.** `using-my-poor-ai` names the agent chain as the FULL path and keeps `brainstorming` → `writing-plans` → `subagent-driven-development` → `finishing-a-development-branch` for designing in conversation and for platforms without plugin agents. Its request-dispatch graph had pointed at the skill chain while the router pointed at the agents. It also says how to relay `NEEDS_CONTEXT`: ask the user, then resume the same agent through `SendMessage`
+- **`review-agent` hands the security axis to the native `/security-review`.** It calls the bundled skill alongside the architecture, performance, and style reviewers and spawns `security-reviewer` only when the skill is unavailable or fails, the target is another repository, or there is no `origin`/`origin/HEAD` to diff against. Its output records which one ran (`SECURITY_AXIS`). The migration check moved from the security reviewer to `architecture-reviewer`, the axis the shared contract already assigned it to
+- **Pipeline handoff files are declared as inputs.** Claude Code tells every subagent not to write report, summary, findings, or analysis `.md` files and to return findings as text — files that feed another tool are the stated exception — and its Write tool rejects files whose names start with `REPORT`, `SUMMARY`, `FINDINGS`, or `ANALYSIS`. Reviewers asked to write `{reviewsDir}/security.md` returned the table and wrote nothing, which would leave the aggregator nothing to read. Agent definitions and spawn prompts now say each handoff file is the next step's input, orchestrators save the returned text when the file is missing, and `AGENTS.md` invariant 12 states the rule
+- **The four diff reviewers pin `effort: high`.** A subagent without an effort setting normally runs at its parent's. In a max-effort session `security-reviewer` spent 90,892 tokens and 496 seconds on a planted-flaw diff at the inherited effort, against 21,439 tokens and 37 seconds at `high`; both runs found all 11 planted flaws. Other agents leave effort to the caller
+- **Agents are spawned by `subagent_type`.** `/my-poor-ai:code-review` and `sync-docs-from-diff` spawned `general-purpose` agents told to read a definition file, with the model restated in the prompt. They now spawn `my-poor-ai:<name>`, so each agent's frontmatter sets its model and tools; definition injection remains only where plugin agents are not registered
+- **`_workspaces/` is not committed by default.** `brainstorming`, `developer-agent`, and `subagent-driven-development` commit `design.md` and `HANDOFF.md` only when the project already tracks `_workspaces/` (`git ls-files _workspaces` is non-empty). `git add` on an ignored path fails, which broke the commit step in projects that ignore the directory
+- **`writing-skills` covers current frontmatter and evals.** `references/frontmatter.md` lists the fields Claude Code 2.1.303 reads, notes that claude.ai and the API take only the six Agent Skills fields, and says which text loads in every session. A new section maps RED/GREEN onto `claude plugin eval` arms. Reference material moved to `references/` (SKILL.md 707 → 341 lines), and a translator's note marks the outdated "no built-in way to run evaluations" in `anthropic-best-practices.md`
+- **One stack profile for every path.** The reviewers, the aggregator, `issue-fixer`, `developer-agent`, and `writing-plans` read `_workspaces/stack-profile.json`. `project-context` (FULL path, Phase 0) writes it, and the detection matrix and schema live once in `agents/_shared/stack-profile.md`
+- **`/my-poor-ai:code-review` folds in the bundled `/code-review`.** The correctness axis was left to the user because `/code-review` was `disable-model-invocation`; in Claude Code 2.1.303 it appears in the session's Skill list. The command now calls it review-only (no `--fix`, no `--comment`) after `/security-review`, records the range it actually reviewed, and keeps the "run it yourself" notice for setups where a skill cannot call it. `--no-correctness` skips it. `review-aggregator` takes whichever axes its caller passes instead of assuming four
+- **Progress tracking no longer depends on `TodoWrite`.** Claude 5 models get neither `TodoWrite` nor the `Task*` tools by default. `subagent-driven-development` tracks tasks with the plan's own checkboxes; `using-my-poor-ai`, `writing-skills`, and the platform tool maps say "task tracking tool if present, checklist otherwise"
+- **Implementers resume through `SendMessage`.** `subagent-driven-development` already said the same implementer fixes review findings; it now says how. Answers to `NEEDS_CONTEXT`, answers to pre-start questions, and review findings go to the existing agent, which keeps what it already explored. Re-dispatch remains for model upgrades and task splits
+- **`${CLAUDE_PLUGIN_ROOT}` replaces `{팀_위치}`.** Claude Code substitutes the variable in plugin skill and agent markdown at load time. Definition-injection prompts now pass the plugin root explicitly, because a file the injected agent reads with Read is not substituted. The Codex mirror generator rewrites the variable to a visible placeholder
+- **`.claude-plugin/plugin.json` lists the 16 agents.** Without the list, Claude Code loaded `agents/README.md`, `agents/README.ko.md`, and every `agents/_shared/*.md` as callable agents with all tools. `validate-agents.mjs` checks the list against the agent files. `claude plugin validate` still warns about those files — it scans the directory regardless of the list — but they no longer load
+- `run_in_background` is gone from Agent-call instructions. It is not a subagent parameter; calls made in the same response already run in parallel
+- `subagent-driven-development` sets effort through the Agent tool's `effort` parameter and drops an output-token instruction that no Claude Code session can act on
+- Copilot CLI, Gemini CLI, and Cursor mappings are marked as dating from 2026-07 and unverified on current releases
+- `skills/README` and `CONTRIBUTING` note that `router.md` and the `using-my-poor-ai` skill both state the routing rules and change together
+
+### Fixed
+
+- `review-aggregator` approved on zero Critical findings while `review-agent` and the shared contract gate on zero Critical and zero High; it now approves only when both are zero
+
+- `review-agent` named its shared review contract in an `@include` line but never told the Claude runtime to read the file
+- `project-context` forbade writing to the `_workspaces/` root while writing `project-context.md` there
+- The SessionStart hook no longer carries a warning about `~/.config/my-poor-ai/skills`, a directory no release created; `finishing-a-development-branch` no longer treats `~/.config/my-poor-ai/worktrees/` as plugin-owned
+- `router.md` pointed at the 12-row red-flags table that 6.0.0 removed
+- `hooks/README` described the 5.0.0-era matcher and payload
+- Counts now read 21 skills (17 process + 4 commands) and 16 agents, and "three setup commands" is one
+- The marketplace manifest gains the top-level `description` that `claude plugin validate` asked for
+
+### Tests
+
+- `tests/lib/portable-timeout.sh` — the runners called GNU `timeout`, which macOS does not ship. They now fall back to `gtimeout` and then `perl`, keeping GNU's exit code 124 for a timeout
+- `run-skill-tests.sh` reported a command that timed out inside a test as the whole test timing out — both exit 124. It now compares the elapsed time with the limit before choosing the label
+- **`evals/`** — 63 cases and 108 graders (20 trigger, 9 knowledge, 33 pressure, 1 router diagnostic) with a Korean README covering run commands, ablation rules, grader behavior, and the map from each old test. The fast shell suite's limits went with it: it gave each `claude -p` call 30 seconds and asserted English regular expressions, so a Korean-language global `CLAUDE.md` failed it; the eval sandbox excludes user instructions and LLM graders judge meaning
+- Smoke runs on haiku, one run per case: knowledge 9/9 ($0.05); trigger 13/20 on the first pass ($0.12). Three of the trigger failures expected a skill the current router does not choose — a multi-step feature spec, a "new feature", and four failing tests — and the model followed the router; those cases now expect `project-context`, `project-context`, and `systematic-debugging`. The other four asked to change code or run a plan the empty sandbox does not contain, and the model stopped after searching for it; they stay as known failures until a fixture exists. Pressure, three cases with and without the plugin: `pipeline-dispatch-case2` scored 1.00 with it and 0.00 without; `tdd-a` and `brainstorming-a` scored the same in both arms, and the traces show the graders judged correctly — with the plugin, haiku never loaded the TDD skill and picked "write the tests now". The pressure tag needs a run on the main model before it says anything about the skills
+- `.github/workflows/evals.yml` runs one tag on demand: `workflow_dispatch` only, the `ANTHROPIC_API_KEY` secret, the CLI pinned to 2.1.303, and bubblewrap and socat for the sandbox. It has not run in Actions yet
+- The integration test's tracking check accepts plan checkboxes or task tools
+- Baseline instructions replace the nonexistent `claude --no-skills` with disabling the plugin, since disabling skills alone leaves the SessionStart router in place
+- Mechanisms measured before the edits (Claude Code 2.1.303): a probe plugin showed `${CLAUDE_PLUGIN_ROOT}` substituted both in a skill body and in an agent body spawned by `subagent_type`, and showed the `agents` list keeping `README.md` and `_shared/` out of the agent roster; a subagent resumed through `SendMessage` repeated its earlier answer verbatim; `review-agent` received the `Agent` tool, and a reviewer without Bash received `Glob` and `Grep`. After the restructure, a fresh session with only this working tree loaded listed 16 agents and 20 model-invocable skills (`codex-setup` is user-only)
+- Measured for the behavior changes above, on a diff with 11 planted security flaws: `security-reviewer` at inherited (max) and `high` effort both found 11/11; without the handoff wording it wrote no output file in 2 of 2 runs, with it 1 of 1. For `brainstorming`'s "Must" description: across 5 FULL-path trigger runs the model invoked the `brainstorming` skill 0 times — 3 dispatched `project-context` (1 went on to `brainstorming-agent`), 2 stopped after searching the empty sandbox — so the description stays
+
 ## 6.0.0
 
 Six skills leave the plugin and three sections leave the skills that stay. Nothing here adds capability — the release is a subtraction, and it follows from a pattern that showed up three times while measuring: guidance written to compensate for earlier models no longer supplements anything, because the baseline already complies without it.
