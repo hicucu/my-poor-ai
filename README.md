@@ -18,7 +18,7 @@ It told me there was some whole checklist for open-sourcing this, so I said sure
 
 ## Why My Poor AI
 
-AI coding agents are fast but undisciplined: they fix symptoms instead of root causes, skip tests under pressure, and declare victory without verification. my-poor-ai counters this with **21 skills** — 17 process rules the agent must follow plus 4 task commands you invoke — and **16 subagents** (single-responsibility workers), wired together by an orchestrator that classifies each request and enforces the matching pipeline.
+AI coding agents are fast but undisciplined: they fix symptoms instead of root causes, skip tests under pressure, and declare victory without verification. my-poor-ai counters this with **22 skills** — 18 process rules the agent must follow plus 4 task commands you invoke — and **16 subagents** (single-responsibility workers), wired together by an orchestrator that classifies each request and enforces the matching pipeline.
 
 ## Quick Start
 
@@ -87,7 +87,7 @@ The FULL path runs a 5-phase multi-agent pipeline: a brainstorming agent produce
 
 ## Core Components
 
-- **21 skills, all invocable as `/my-poor-ai:{name}`** — 17 process skills (TDD, systematic debugging, brainstorming, plan writing, code review, subagent-driven execution, doc sync, worktree isolation, skill authoring) and 4 task commands (the `my-poor-ai` entry point, `code-review`, `roles`, and `codex-setup`). Claude loads process skills automatically when the request matches; `codex-setup`, which writes outside the project, sets `disable-model-invocation` so only you can start it
+- **22 skills, all invocable as `/my-poor-ai:{name}`** — 18 process skills (TDD, systematic debugging, brainstorming, plan writing, code review, subagent-driven execution, doc sync, doc labeling, worktree isolation, skill authoring) and 4 task commands (the `my-poor-ai` entry point, `code-review`, `roles`, and `codex-setup`). Claude loads process skills automatically when the request matches; `codex-setup`, which writes outside the project, sets `disable-model-invocation` so only you can start it
 - **16 subagents** — project-context capture, a 5-agent docs suite, a 6-agent review group, and a 4-agent subagent-driven flow; each with a single responsibility and an explicit I/O contract (see `AGENTS.md`)
 - **Session handoff** — `HANDOFF.md` records narrative context at spec/phase completion so a fresh session can pick up mid-pipeline; `GOAL.md` tracks goal and success criteria as a completion gate
 - **Multi-platform** — Claude Code first; agent definitions auto-generated for Codex (`.codex/agents/`) and tool mappings for Copilot CLI and Gemini CLI (the Copilot, Gemini, and Cursor mappings date from 2026-07 and are not verified against current releases)
@@ -133,7 +133,7 @@ my-poor-ai/
 ├── .codex/agents/         # auto-generated Codex agent definitions (do not edit)
 ├── agents/                # 16 subagent definitions (single source of truth)
 ├── hooks/                 # SessionStart hooks (Claude Code; Cursor mapping unverified)
-├── skills/                # 21 skill directories (17 process + 4 commands)
+├── skills/                # 22 skill directories (18 process + 4 commands)
 ├── scripts/               # CI validators + Codex mirror generator
 ├── evals/                 # claude plugin eval suite (trigger · knowledge · pressure)
 ├── tests/                 # fixture and multi-turn shell runners + scenario records

@@ -18,6 +18,12 @@ tools: Glob, Grep, Read, Write
 5. **추측 추가 금지** — 분석 보고서에 없는 정보(예: "성능이 개선됨")는 절대 추가하지 않음.
 6. **diff 형태로 제안만 생성** — 파일을 직접 수정하지 않음. unified diff 또는 before/after 블록을 `proposals/inline/<sanitized-path>.patch.md`로 저장.
 
+## 문서 라벨링 규약
+
+코드 인근 문서도 저장소에 커밋되므로, 작업 폴더에만 있는 문서의 라벨을 인용하면 독자가 해소할 수 없음. 아래 공유 지침을 준수함. 런타임에서는 `${CLAUDE_PLUGIN_ROOT}/agents/_shared/doc-labeling.md`를 Read로 읽어 적용함.
+
+@include: _shared/doc-labeling.md
+
 ## 입력
 
 - `WORKSPACE_DIR`: 작업 디렉토리 (오케스트레이터 전달)

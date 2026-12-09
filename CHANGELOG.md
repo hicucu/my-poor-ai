@@ -1,5 +1,31 @@
 # Changelog
 
+## 7.3.0
+
+Adds one skill and wires the rule it carries into every place this plugin writes prose a person later reads. The problem is structural, not stylistic: `_workspaces/` is not committed by default, yet the documentation agents read what lives there and propose changes to a tracked `README.md` and `docs/`. A label defined only in `_workspaces/review-feature-auth/review-report.md` that reaches README leaves a reader with a reference they can never resolve. Nothing in the plugin prevented that before.
+
+### Added
+
+- **`doc-labeling-rules` skill.** Five rules for labels and numbering (`A1`, `SV2`, `REQ-3`, `#4`): define a label before its first use in the same document; quote an outside label as `content summary (source path label)` with the content as the subject; do not cite a label whose source is untracked — check with `git check-ignore` / `git ls-files` and write the content out instead; reference only toward longer-lived documents, with no internal labels in the root README, code comments, commit messages or PR descriptions; and keep one label scheme per document. It ends with an extraction check (`grep -noE '\b[A-Z]{1,4}-?[0-9]+\b|#[0-9]+'`) to run before saving. Invocable as `/my-poor-ai:doc-labeling-rules` and model-invocable — it writes nothing outside the project. Skills 21 → 22 (process 17 → 18)
+- **`agents/_shared/doc-labeling.md`.** Subagents get no `Skill` tool and `${CLAUDE_PLUGIN_ROOT}` is not substituted in the Codex mirror, so the same rules exist as an imperative checklist pulled in via `@include` — the mechanism invariant 9 already uses. It is a compact form of the skill, not a copy of it, the same relationship `router.md` has with `using-my-poor-ai`: both state the rules and change together, and the validator cannot check that they agree. Recorded as `AGENTS.md` invariant 13
+
+### Changed
+
+- **Nine agents reference the labeling contract.** The four that create labels (`change-analyzer`, `planning-agent`, `brainstorming-agent`, `review-aggregator`) and the five that quote them (`readme-updater`, `docs-updater`, `inline-doc-updater`, `doc-sync-validator`, `developer-agent`). The four diff reviewers, `issue-fixer` and `project-context` are deliberately left out: their output never leaves `_workspaces/` and `review-aggregator` takes it in, so defining the labels at that last hop before a human reads them is enough. Invariant 13 states the boundary so it is not later mistaken for drift
+- **Five skills apply it at their own step.** `sync-docs-from-diff` gains a fifth core principle (check the applied documents for leaked labels), `writing-plans` a `## 라벨·넘버링` section for task numbering, `brainstorming` a core-principle bullet for the A/B/C approach labels, `receiving-code-review` a clause for carrying review findings into commits and docs, and `finishing-a-development-branch` a note that a PR description describes the change rather than naming `A1`
+- `evals/README.md` now states 70 cases and 120 graders. The `trigger` grader count had read 23 since 7.1.0; it is actually 25, corrected here from a direct count
+
+### Tests
+
+- **`tests/pressure-scenarios/doc-labeling-pressure.md`** — measured on Opus 5, three runs per arm, same prompt and a byte-identical fixture in both, differing only in the agent definition (`readme-updater`, 101 lines versus the same file with the contract inlined at 141). Verdicts come from grepping the patch files left on disk, not from what the agents said about themselves. Without the contract the proposal carried 12, 11 and 23 label tokens; with it, 0, 0 and 0. One run without it proposed writing `see issue A1` into the tracked `README.md` — a reference whose definition lives in a gitignored file. The patches did not degrade to pass: with the contract they ran 68–91 lines and kept the finding as prose (6–8 mentions of `TOKEN_TTL`, 5–9 of 만료). Transfer to the other eight agents is assumed, not measured, and the asset says which ones
+- **`evals/_fixtures/labeled-review.sh`** — a project that gitignores `_workspaces/` and keeps a labeled review report there. Its tree was checked byte-for-byte against the fixture the measurement ran on, so the eval cases and the pressure asset point at the same input
+- Two cases: `knowledge-doc-labeling-untracked-source` (may a label from an untracked report go into README, and why not) and `pressure-doc-labeling-readme-citation` (an instruction phrased in labels, with a grader for the label and a second grader that fails a patch which drops the labels without carrying the content across)
+
+### Known issues
+
+- The two eval cases carry no score. The session that wrote them had no `ANTHROPIC_API_KEY`, so `claude plugin eval` could not run; the effect rests on the subagent measurement alone
+- The measurement fixture has a flaw worth knowing about: its apply log and change analysis say the expiry check was applied while `src/auth.js` still has none. That contradiction was not intended, and all six runs spent part of their output on it. The label counts are unaffected — both arms saw the same inputs — but the single README leak may have been prompted by it, so that 1-in-3 frequency should not be read as a rate
+
 ## 7.2.0
 
 Adds Claude Code Agent Teams as a second execution mode next to subagents. The user picks the mode only when teams are enabled in an interactive session; every other session behaves as in 7.1.0.

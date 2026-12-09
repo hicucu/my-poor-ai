@@ -2,7 +2,7 @@
 
 [English](README.md) | **한국어**
 
-스킬 디렉토리 21개. 각 스킬 `SKILL.md`의 frontmatter `description`이 실제 트리거 조건이며, 이 문서는 개발 단계별로 묶은 빠른 색인임. 수정 전에는 `skills/writing-skills/` 참조 필수.
+스킬 디렉토리 22개. 각 스킬 `SKILL.md`의 frontmatter `description`이 실제 트리거 조건이며, 이 문서는 개발 단계별로 묶은 빠른 색인임. 수정 전에는 `skills/writing-skills/` 참조 필수.
 
 두 종류가 함께 있으며, 차이는 **누가 시작하는가**임:
 
@@ -49,6 +49,7 @@
 | 스킬 | 역할 |
 | --- | --- |
 | [`sync-docs-from-diff`](sync-docs-from-diff/) | 브랜치 diff를 분석해 README/docs/인라인 문서 갱신을 제안, 사용자 승인 후에만 적용 |
+| [`doc-labeling-rules`](doc-labeling-rules/) | 라벨(`A1`·`REQ-3`·`#4`)을 해소 가능한 상태로 유지 — 쓰기 전에 정의하고, 인용할 때 내용을 동반하고, 추적되지 않는 문서의 라벨을 추적되는 문서로 옮기지 않음. `agents/_shared/doc-labeling.md`가 같은 규칙의 에이전트용 체크리스트이므로 함께 수정함 |
 | [`preventing-github-actions-loops`](preventing-github-actions-loops/) | GitHub Actions 워크플로우의 자기 트리거 순환(무한루프) 탐지·방지 |
 
 ## 메타
