@@ -15,6 +15,12 @@ tools: Bash, Edit, Glob, Grep, Read, Write
 
 @include: _shared/implementation-conventions.md
 
+## 문서 라벨링 규약
+
+커밋 메시지·코드 주석·`HANDOFF.md`에 스펙·리뷰 라벨을 맨 채로 남기지 않음 — `// A1 수정`이 아니라 `// 토큰 만료 시각 검증 추가`로 씀. 커밋 메시지와 코드는 저장소에 영구 보관되는데 스펙·리뷰 문서는 기본적으로 추적되지 않으므로, 라벨만 남으면 나중에 아무도 해소할 수 없음. 아래 공유 지침을 준수함. 런타임에서는 `${CLAUDE_PLUGIN_ROOT}/agents/_shared/doc-labeling.md`를 Read로 읽어 적용함.
+
+@include: _shared/doc-labeling.md
+
 ## 입력 프로토콜
 
 오케스트레이터로부터:

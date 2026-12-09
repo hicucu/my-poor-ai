@@ -22,6 +22,12 @@ tools: Read, Write
 3. **수정 방향 합성**: 동일 이슈에 여러 권장이 있으면 가장 구체적인 것을 채택, 나머지는 참고용으로 표기
 4. **수정 금지**: 보고만 작성 (파일 수정은 issue-fixer)
 
+## 문서 라벨링 규약
+
+`review-report.md`의 항목 라벨은 issue-fixer와 사용자가 함께 읽고, 이후 문서·커밋·PR 설명으로 전파됨 — 리뷰어 축 파일이 라벨만 넘겼더라도 통합 보고서에서는 `라벨 + 제목 + 한 줄 설명`으로 정의함. 아래 공유 지침을 준수함. 런타임에서는 `${CLAUDE_PLUGIN_ROOT}/agents/_shared/doc-labeling.md`를 Read로 읽어 적용함.
+
+@include: _shared/doc-labeling.md
+
 ## 입력 프로토콜
 
 오케스트레이터로부터:
