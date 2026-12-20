@@ -43,6 +43,8 @@ AI 코딩 에이전트는 빠르지만 규율이 없음: 근본 원인 대신 �
 
 등록 절차 없음. 플러그인이 활성화되어 있으면 플러그인 자체의 `SessionStart` 훅(`hooks/hooks.json`)이 매 세션 시작(신규 세션, `--resume` / `/resume`, `/clear`, `/compact`, `/fork`)마다 압축 라우팅 블록을 주입함. 요청 분류에 필요한 것만 담기며, `using-my-poor-ai` 스킬 전문은 Skill 도구로 필요할 때 로드됨.
 
+주입 여부는 `/config`의 **Session router** 항목(또는 `/plugin` → Installed → my-poor-ai → Configure options)에서 켜고 끔. 기본값은 켬. 끄면 세션 시작 주입만 빠지고, 스킬은 요청에 맞으면 계속 로드되며 `/my-poor-ai:my-poor-ai`로 파이프라인에 명시 진입 가능함.
+
 > **6.0.0 이하에서 업그레이드하는 경우**: 이전 릴리스의 `/my-poor-ai:setup`은 이 훅을 버전 고정 플러그인 캐시 경로로 `~/.claude/settings.json`에 복사했음. 플러그인 자체 훅이 이미 실행되므로 그 사본은 중복이며, 다음 플러그인 업데이트 때 사라지는 캐시 디렉토리를 가리킴. `~/.claude/settings.json`의 `hooks.SessionStart`에서 `my-poor-ai` 항목을 삭제할 것.
 
 #### Codex
@@ -59,7 +61,6 @@ Codex에는 SessionStart 훅이 없으므로, 전역 지침 파일 `~/.codex/AGE
 - 버그, 테스트 실패, 예상과 다른 동작: `my-poor-ai:systematic-debugging` 후 `my-poor-ai:verification-before-completion`을 사용한다.
 - 작고 명확한 코드 변경: `my-poor-ai:test-driven-development` 후 `my-poor-ai:verification-before-completion`을 사용한다.
 - 새 기능, 다중 파일 변경, 설계 판단, 외부 의존성 또는 모호한 요구사항: `my-poor-ai:brainstorming` → `my-poor-ai:writing-plans` → `my-poor-ai:subagent-driven-development` → `my-poor-ai:requesting-code-review` → `my-poor-ai:finishing-a-development-branch` 순서를 따른다.
-  - Claude Code Agent Teams(`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`)가 켜진 대화형 세션이면 구현 전에 서브에이전트 / 에이전트팀 모드를 사용자에게 묻고, 아니면 묻지 않고 서브에이전트 모드를 쓴다.
 - 새 프로젝트이며 기술 스택·접근법이 정해지지 않은 경우: `my-poor-ai:which-way-should-i-go`를 먼저 사용한다.
 
 ## 작업 규칙
@@ -83,7 +84,7 @@ Codex에는 SessionStart 훅이 없으므로, 전역 지침 파일 `~/.codex/AGE
 | **SIMPLE** | 파일 1–2개, 설계 불필요, 10분 내 | GOAL.md → TDD → verification                          |
 | **FULL**   | 신규 기능, 복잡한 변경          | brainstorming → planning → 병렬 개발 → 4종 병렬 리뷰  |
 
-FULL 경로는 5단계 멀티에이전트 파이프라인: brainstorming 에이전트가 설계 문서를 작성하고(사용자 승인 게이트), planning 에이전트가 TDD 태스크 스펙으로 분해하며, developer 에이전트들이 그룹 단위로 병렬 구현하고, 리뷰 오케스트레이터가 4개 리뷰 축 — 아키텍처·성능·스타일 리뷰어와 네이티브 `/security-review`(실행 불가 시 보안 리뷰어 에이전트로 대체) — 를 병렬 실행해 결과를 통합하고 issue-fixer를 병렬 파견함.
+FULL 경로는 5단계 멀티에이전트 파이프라인: brainstorming 에이전트가 설계 문서를 작성하고(사용자 승인 게이트), planning 에이전트가 TDD 태스크 스펙으로 분해하며, developer 에이전트들이 그룹 단위로 병렬 구현하고, 리뷰 오케스트레이터가 최대 4개 리뷰 축 — 아키텍처·성능·스타일 리뷰어와 네이티브 `/security-review`(실행 불가 시 보안 리뷰어 에이전트로 대체) — 을 변경 규모·내용에 맞춰 골라(코드 변경이면 보안·스타일 기본, 대규모·전체 리뷰 요청이면 4축, 문서 전용이면 생략) 병렬 실행해 결과를 통합하고 issue-fixer를 병렬 파견함.
 
 ## 핵심 구성
 
@@ -123,7 +124,7 @@ my-poor-ai는 자신의 규율을 스스로에게도 적용함:
 
 - **push마다 CI 검증** — `validate-agents.mjs`가 90+ 마크다운 파일의 frontmatter 계약(name/model/도구 화이트리스트), 참조 해소, 코드펜스 균형, 스킬 색인 등록을 검사; `generate-codex-agents.mjs --check`가 에이전트 정의 16개와 Codex 미러 간 드리프트를 차단
 - **행동 테스트** — 스킬은 실제 에이전트 대상 RED–GREEN–PRESSURE 실행으로 검증됨; 워크트리 격리 스킬은 **50/50 실행 무실패** 기록 (GREEN 20 + PRESSURE 20 + 전체 스킬 텍스트 10)
-- **적대적 압박 시나리오를 eval로 실행** — `evals/`에 `claude plugin eval` 케이스 66개(트리거·스킬 지식·압박)가 있음. 압박 케이스는 플러그인 있음·없음을 함께 실행해, 규율 스킬이 시간 압박·매몰 비용·권위 압박(에이전트가 지름길을 합리화하는 바로 그 조건)에서 버티는지 RED 기준과 GREEN 결과를 한 번에 기록함. GitHub Actions에서는 수동 `evals` 워크플로로 실행함
+- **적대적 압박 시나리오를 eval로 실행** — `evals/`에 `claude plugin eval` 케이스 68개(트리거·스킬 지식·압박)가 있음. 압박 케이스는 플러그인 있음·없음을 함께 실행해, 규율 스킬이 시간 압박·매몰 비용·권위 압박(에이전트가 지름길을 합리화하는 바로 그 조건)에서 버티는지 RED 기준과 GREEN 결과를 한 번에 기록함. GitHub Actions에서는 수동 `evals` 워크플로로 실행함
 
 ## 저장소 구조
 

@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Session router option.** The session-start routing block can be turned off from `/config` (**Session router**) or `/plugin` → Configure options. It is declared as `userConfig.session_router` in `plugin.json` and defaults to on, so existing installs behave as before. When it is off, `hooks/session-start` prints nothing. Skills still load on demand, and `/my-poor-ai:my-poor-ai` still enters the pipeline. A value that was never saved reaches the hook as an unset variable rather than the manifest default (measured on Claude Code 2.1.334), so the hook treats only `false` as off.
+
+### Changed
+
+- **Review axes scale with the change.** `review-agent` no longer runs all four axes on every branch. The rule lives in `agents/_shared/review-orchestration.md` under 「축 선택」, and the first matching row applies:
+  - a full review the user asked for (`full-review: true`) runs all four axes
+  - a docs-only change skips review and records why
+  - more than 3 code files or more than 150 changed code lines runs all four axes
+  - a smaller change runs security and style, plus architecture or performance when the diff touches modules, public interfaces, schemas or dependencies (architecture), or queries, I/O in loops, caches or rendering (performance)
+  
+  Security always runs on code changes. When the call is unclear, the axis is included. The output protocol gains an `AXES:` line, and `using-my-poor-ai` points the main session at the rule file.
+
+### Removed
+
+- **Agent team mode.** The 7.2.0 execution-mode choice is gone. The FULL path (Phases 3–4) and `subagent-driven-development` run on subagents only, and `review-agent` orchestrates Phase 4 in every session. `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` no longer triggers a question, and `pipeline-state.md` no longer records `mode:`. Removed files: `skills/using-my-poor-ai/references/agent-teams.md`, `skills/subagent-driven-development/agent-teams-mode.md`. Agent Teams is an experimental Claude Code feature whose spec can change, and team spawning was never exercised in a live session.
+
+### Tests
+
+- `knowledge-team-mode-selection` and `knowledge-team-mode-disabled` are removed. The new `knowledge-phase3-subagent-only` case (teams enabled, interactive session: no mode question, `review-agent` orchestrates review) scored 0/3 on 7.2.0 and 3/3 after the change.
+- New `knowledge-review-axis-selection` case covers five situations: a small change, a small change with a DB query in a loop, a large change, a docs-only change, and a full-review request. It scored 0/3 (0.22) before the axis rule and 4/5 (0.93) after. Both failed runs gave the rule's answer and were still judged FAIL, once on the large/full-review grader and once on the docs-only grader. The suite now holds 70 cases after merging 7.3.0.
+- New `tests/hooks/test-session-start.sh` runs on every push in `validate.yml`. It checks the manifest declaration and the hook output for an unset option, `true`, and `false`, and makes no LLM call. Before the change, 2 of its 4 checks failed (`false` still injected, and the option was not declared); after it, all 4 pass. A `claude -p --plugin-dir` run gave the same split: unset and `true` quoted the router, and `false` answered "없음".
+- The rest of the knowledge suite matched the 7.2.0 baseline. `knowledge-sdd-task-context` scored 5/5 on a rerun. `knowledge-sdd-spec-reviewer-mindset` scored 4/5 against 3/5 on 7.2.0; every failure in both runs hit the 4-turn limit.
+
 ## 7.3.0
 
 Adds one skill and wires the rule it carries into every place this plugin writes prose a person later reads. The problem is structural, not stylistic: `_workspaces/` is not committed by default, yet the documentation agents read what lives there and propose changes to a tracked `README.md` and `docs/`. A label defined only in `_workspaces/review-feature-auth/review-report.md` that reaches README leaves a reader with a reference they can never resolve. Nothing in the plugin prevented that before.

@@ -6,6 +6,14 @@
     "name": "hicucu"
   },
   "license": "MIT",
+  "userConfig": {
+    "session_router": {
+      "type": "boolean",
+      "title": "Session router",
+      "description": "Inject the my-poor-ai routing block at every session start. Off: skills still load on demand and /my-poor-ai:my-poor-ai still works.",
+      "default": true
+    }
+  },
   "keywords": [
     "skills",
     "tdd",
