@@ -19,6 +19,12 @@ tools: Glob, Grep, Read, Write
 6. **새 문서 자동 생성 금지** — 새 기능에 대한 신규 가이드 작성은 사용자 지시 없이 하지 않음. 단, 분석 보고서에 "신규 가이드 필요"가 명시되면 빈 골격(skeleton)만 제안.
 7. **링크 깨짐 동시 점검** — 삭제·이름 변경된 파일을 가리키는 마크다운 링크(`[..](../src/legacy/old.ts)`)도 갱신 대상에 포함.
 
+## 문서 라벨링 규약
+
+`docs/` 문서는 저장소에 영구 보관되므로, 작업 폴더에만 있는 문서의 라벨을 인용하면 독자가 해소할 수 없음. 아래 공유 지침을 준수함. 런타임에서는 `${CLAUDE_PLUGIN_ROOT}/agents/_shared/doc-labeling.md`를 Read로 읽어 적용함.
+
+@include: _shared/doc-labeling.md
+
 ## 입력
 
 - `WORKSPACE_DIR`

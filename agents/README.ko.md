@@ -50,6 +50,6 @@
 
 ---
 
-> **`_shared/`**는 에이전트가 아님. `_shared/implementation-conventions.md`는 `developer-agent`의 코딩 규율·스택 컨벤션 매트릭스·테스트 컨벤션, `_shared/stack-profile.md`는 `project-context`의 스택 감지 매트릭스와 `stack-profile.json` 스키마, `_shared/review-orchestration.md`는 `review-agent`의 리뷰 팬아웃 계약을 담으며, 모두 `@include` 지시로 참조됨. [`AGENTS.md`](../AGENTS.md)의 불변식 9 참조.
+> **`_shared/`**는 에이전트가 아님. `_shared/implementation-conventions.md`는 `developer-agent`의 코딩 규율·스택 컨벤션 매트릭스·테스트 컨벤션, `_shared/stack-profile.md`는 `project-context`의 스택 감지 매트릭스와 `stack-profile.json` 스키마, `_shared/review-orchestration.md`는 `review-agent`의 리뷰 팬아웃 계약, `_shared/doc-labeling.md`는 사람이 나중에 읽는 산문을 쓰는 에이전트 9개의 라벨·넘버링 계약을 담으며, 모두 `@include` 지시로 참조됨. [`AGENTS.md`](../AGENTS.md)의 불변식 9·13 참조.
 >
 > `.claude-plugin/plugin.json`의 `agents` 목록에 있는 파일만 에이전트로 로드되므로, 이 README와 `_shared/`는 에이전트 목록에 나타나지 않음 (불변식 11).

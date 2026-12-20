@@ -11,6 +11,8 @@ description: Use when receiving code review feedback, especially when the feedba
 
 **핵심 원칙:** 구현 전 검증. 가정 전 질문. 사회적 편안함보다 기술적 정확성.
 
+리뷰 지적을 커밋 메시지·PR 설명·문서로 옮길 때는 라벨만 쓰지 않고 내용을 함께 씀 — `A1 수정`이 아니라 `토큰 만료 시각 검증 추가`임. 리뷰 보고서는 기본적으로 추적되지 않아 나중에 라벨을 해소할 방법이 없음 (`doc-labeling-rules` 스킬).
+
 ## 응답 패턴
 
 ```

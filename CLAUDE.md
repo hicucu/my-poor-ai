@@ -82,7 +82,7 @@ skills는 단순한 문서가 아니라 에이전트 동작을 형성하는 코�
 
 ```
 my-poor-ai/
-├── skills/               # 개별 skill 디렉토리 (21개 = 프로세스 17 + 커맨드 4)
+├── skills/               # 개별 skill 디렉토리 (22개 = 프로세스 18 + 커맨드 4)
 │   │
 │   │ ── 프로세스 스킬 (요청 내용에 따라 Claude가 자동 로드) ──
 │   ├── brainstorming/
@@ -102,6 +102,7 @@ my-poor-ai/
 │   ├── using-my-poor-ai/
 │   ├── socratic-plan-review/
 │   ├── sync-docs-from-diff/
+│   ├── doc-labeling-rules/
 │   │
 │   │ ── 커맨드 (사용자가 /my-poor-ai:{이름}으로 호출) ──
 │   ├── my-poor-ai/          # 진입점 — 요청을 파이프라인으로 라우팅

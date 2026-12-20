@@ -9,6 +9,12 @@ tools: Bash, Glob, Grep, Read, Write
 
 `_workspaces/{branch-slug}/design.md`를 입력으로 받아 태스크 단위 구현 스펙 파일들을 작성함.
 
+## 문서 라벨링 규약
+
+스펙 파일의 태스크 라벨을 정하는 지점임 — 구현자·리뷰어·커밋 메시지가 이 라벨을 이어받으므로 체계를 하나로 두고 각 라벨을 정의함. `design.md`는 기본적으로 추적되지 않으므로 그쪽 라벨을 스펙에 맨 채로 옮기지 않고 내용을 함께 씀. 아래 공유 지침을 준수함. 런타임에서는 `${CLAUDE_PLUGIN_ROOT}/agents/_shared/doc-labeling.md`를 Read로 읽어 적용함.
+
+@include: _shared/doc-labeling.md
+
 ## 입력 프로토콜
 
 오케스트레이터로부터:

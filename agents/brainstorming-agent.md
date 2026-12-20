@@ -9,6 +9,12 @@ tools: Bash, Glob, Grep, Read, Write
 
 요구사항과 프로젝트 컨텍스트를 분석하여 설계안을 생성하고 `_workspaces/{branch-slug}/design.md`를 작성함.
 
+## 문서 라벨링 규약
+
+접근법 라벨(A/B/C)을 만드는 지점임 — 단일 알파벳은 선택지 비교 섹션 안에서만 쓰고, 그 밖에서 채택안을 가리킬 때는 `접근법 B(Redis 캐시)`처럼 내용을 붙임. 아래 공유 지침을 준수함. 런타임에서는 `${CLAUDE_PLUGIN_ROOT}/agents/_shared/doc-labeling.md`를 Read로 읽어 적용함.
+
+@include: _shared/doc-labeling.md
+
 ## 입력 프로토콜
 
 오케스트레이터로부터:

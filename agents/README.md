@@ -50,6 +50,6 @@ Spawned directly by the main agent via `subagent_type` on the `using-my-poor-ai`
 
 ---
 
-> **`_shared/`** is not an agent. `_shared/implementation-conventions.md` holds the coding discipline, stack-convention matrix, and test conventions for `developer-agent`; `_shared/stack-profile.md` holds the stack-detection matrix and `stack-profile.json` schema for `project-context`; `_shared/review-orchestration.md` holds the review fan-out contract for `review-agent`. All are pulled in via an `@include` directive. See invariant 9 in [`AGENTS.md`](../AGENTS.md).
+> **`_shared/`** is not an agent. `_shared/implementation-conventions.md` holds the coding discipline, stack-convention matrix, and test conventions for `developer-agent`; `_shared/stack-profile.md` holds the stack-detection matrix and `stack-profile.json` schema for `project-context`; `_shared/review-orchestration.md` holds the review fan-out contract for `review-agent`; `_shared/doc-labeling.md` holds the label and numbering contract for the nine agents that author prose a human later reads. All are pulled in via an `@include` directive. See invariants 9 and 13 in [`AGENTS.md`](../AGENTS.md).
 >
 > Only the files listed under `agents` in `.claude-plugin/plugin.json` load as agents, so this README and `_shared/` stay out of the agent list (invariant 11).
