@@ -43,6 +43,8 @@ The plugin applies its workflow at the start of every session. What you need to 
 
 Nothing to register. While the plugin is enabled, its own `SessionStart` hook (`hooks/hooks.json`) injects a compact routing block at every session start — new session, `--resume` / `/resume`, `/clear`, `/compact`, `/fork`. The block carries only what request classification needs; the full `using-my-poor-ai` skill loads on demand through the Skill tool.
 
+Turn the injection on or off with the **Session router** row in `/config` (or `/plugin` → Installed → my-poor-ai → Configure options). It defaults to on. Turning it off drops only the session-start injection: skills still load when a request matches, and `/my-poor-ai:my-poor-ai` still enters the pipeline explicitly.
+
 > **Upgrading from 6.0.0 or earlier?** Earlier releases offered `/my-poor-ai:setup`, which copied this hook into `~/.claude/settings.json` with a version-pinned plugin-cache path. That copy is redundant — the plugin's own hook already runs — and it points at a cache directory that disappears on the next plugin update. Delete the `my-poor-ai` entry under `hooks.SessionStart` in `~/.claude/settings.json`.
 
 #### Codex
@@ -59,7 +61,6 @@ On every user request, before acting, answering, or asking clarifying questions,
 - Bugs, test failures, unexpected behavior: use `my-poor-ai:systematic-debugging`, then `my-poor-ai:verification-before-completion`.
 - Small, well-defined code changes: use `my-poor-ai:test-driven-development`, then `my-poor-ai:verification-before-completion`.
 - New features, multi-file changes, design decisions, external dependencies, or ambiguous requirements: follow `my-poor-ai:brainstorming` → `my-poor-ai:writing-plans` → `my-poor-ai:subagent-driven-development` → `my-poor-ai:requesting-code-review` → `my-poor-ai:finishing-a-development-branch`.
-  - When Claude Code Agent Teams is enabled (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`) in an interactive session, ask the user to choose subagent mode or agent team mode before implementation; otherwise use subagent mode without asking.
 - New project with no decided tech stack or approach: use `my-poor-ai:which-way-should-i-go` first.
 
 ## Working rules
@@ -83,7 +84,7 @@ Every request is classified into one of three pipelines:
 | **SIMPLE** | 1–2 files, no design decisions, < 10 min | GOAL.md → TDD → verification                                    |
 | **FULL**   | New features, complex changes            | brainstorming → planning → parallel development → 4-way review  |
 
-The FULL path runs a 5-phase multi-agent pipeline: a brainstorming agent produces a design document (user approval gate), a planning agent decomposes it into TDD task specs, developer agents implement specs in parallel groups, and a review orchestrator runs four review axes in parallel — architecture, performance, and style reviewers plus the native `/security-review` (a security reviewer agent stands in when it can't run) — aggregates findings, and dispatches parallel issue-fixers.
+The FULL path runs a 5-phase multi-agent pipeline: a brainstorming agent produces a design document (user approval gate), a planning agent decomposes it into TDD task specs, developer agents implement specs in parallel groups, and a review orchestrator runs up to four review axes in parallel — architecture, performance, and style reviewers plus the native `/security-review` (a security reviewer agent stands in when it can't run) — picking axes by change size and content (security and style for any code change, all four for large changes or on request, none for docs-only changes), aggregates findings, and dispatches parallel issue-fixers.
 
 ## Core Components
 
@@ -123,7 +124,7 @@ my-poor-ai applies its own discipline to itself:
 
 - **CI-validated on every push** — `validate-agents.mjs` checks frontmatter contracts (name/model/tool whitelists), reference resolution, code-fence balance, and the skill index across 90+ markdown files; `generate-codex-agents.mjs --check` blocks drift between the 16 agent definitions and their generated Codex mirrors
 - **Behaviorally tested** — skills are validated with RED–GREEN–PRESSURE runs against live agents; the worktree-isolation skill's guidance held at **50/50 runs with zero failures** (20 GREEN + 20 PRESSURE + 10 full-skill-text)
-- **Adversarial pressure scenarios, run as evals** — `evals/` holds 66 `claude plugin eval` cases (triggering, skill knowledge, pressure). Pressure cases run with and without the plugin, so each run records the RED baseline beside the GREEN result for discipline skills under time pressure, sunk cost, and authority pressure — the exact conditions where agents rationalize shortcuts. A manual `evals` workflow runs them in GitHub Actions
+- **Adversarial pressure scenarios, run as evals** — `evals/` holds 68 `claude plugin eval` cases (triggering, skill knowledge, pressure). Pressure cases run with and without the plugin, so each run records the RED baseline beside the GREEN result for discipline skills under time pressure, sunk cost, and authority pressure — the exact conditions where agents rationalize shortcuts. A manual `evals` workflow runs them in GitHub Actions
 
 ## Repository Structure
 

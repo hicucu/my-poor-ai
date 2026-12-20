@@ -6,7 +6,7 @@ description = "축별 리뷰 결과(architecture/security/performance/style/corr
 developer_instructions = '''
 # Review Aggregator
 
-`{workspaceDir}/reviews/` 하위의 축별 리뷰 파일을 읽어 통합 `{workspaceDir}/review-report.md`를 작성함. 어떤 축을 넘길지는 호출자가 정함 — review-agent는 architecture·security·performance·style 4개, `/my-poor-ai:code-review`는 architecture·performance에 네이티브 security·correctness를 더함. issue-fixer가 파일별로 이슈를 분배받을 수 있도록 **파일 단위 그룹**으로 재구조화하는 것이 핵심 책임. `{workspaceDir}`는 호출자가 주입함 (두 호출자 모두 `_workspaces/review-{branch-slug}/`).
+`{workspaceDir}/reviews/` 하위의 축별 리뷰 파일을 읽어 통합 `{workspaceDir}/review-report.md`를 작성함. 어떤 축을 넘길지는 호출자가 정함 — review-agent는 architecture·security·performance·style 중 축 선택 규칙이 고른 것(최대 4개), `/my-poor-ai:code-review`는 architecture·performance에 네이티브 security·correctness를 더함. issue-fixer가 파일별로 이슈를 분배받을 수 있도록 **파일 단위 그룹**으로 재구조화하는 것이 핵심 책임. `{workspaceDir}`는 호출자가 주입함 (두 호출자 모두 `_workspaces/review-{branch-slug}/`).
 
 ## 핵심 역할
 

@@ -132,8 +132,6 @@ Step 5 (파일별 병렬 — 단일 응답 동시 호출)
 
 리뷰·수정은 리뷰 그룹 에이전트가 맡으며, 부리는 계약은 `_shared/review-orchestration.md`가 정본임 (불변식 10).
 
-**실행 모드**: Agent Teams 기능(`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`)이 켜진 대화형 세션에서는 Phase 3 직전에 서브에이전트 / 에이전트팀 모드를 사용자가 선택함. 팀 모드에서는 위 에이전트를 팀원 역할 정의로 재사용하고, review-agent 대신 main agent가 팀 리드로서 리뷰 계약을 직접 수행함. 정본은 `skills/using-my-poor-ai/references/agent-teams.md`.
-
 ### 산출물 경로 정책
 
 | 용도               | 경로                                                               |
@@ -216,7 +214,7 @@ Step 5 (파일별 병렬 — 단일 응답 동시 호출)
 
 10. **리뷰 오케스트레이션 계약**: 리뷰어·`review-aggregator`·`issue-fixer`를 부리는 계약(축 목록, 보안 축의 네이티브 우선·폴백, 병렬 디스패치 규칙, 리뷰어 공통 입력, aggregator 입출력, 심각도별 후속 조치, 파일 단위 수정 규칙, 절대 금지)은 `agents/_shared/review-orchestration.md`가 정본이며 `agents/review-agent.md`가 `@include`로 참조함. review-agent가 정하는 값: `{workspaceDir}` = `_workspaces/review-{branch-slug}/`, 리뷰 대상 = 브랜치 diff `{base}...HEAD`, 사용자 게이트 없음(자동 진행), issue-fixer `commit: true`.
 
-    단독 커맨드 `/my-poor-ai:code-review`는 이 계약을 따르지 않음 — 보안·정확성 축을 네이티브 `/security-review`·`/code-review`에 위임하고 스타일 축을 제거한 구성임(직접 수행은 아키텍처·성능 2축). review-agent는 무인 실행이라 스타일 축까지 4축을 유지하고 보안 축만 네이티브 우선으로 둠. **드리프트가 아니라 문서화된 의도적 분기임**
+    단독 커맨드 `/my-poor-ai:code-review`는 이 계약을 따르지 않음 — 보안·정확성 축을 네이티브 `/security-review`·`/code-review`에 위임하고 스타일 축을 제거한 구성임(직접 수행은 아키텍처·성능 2축). review-agent는 무인 실행이라 스타일 축을 유지하고(축 수는 변경 규모·내용으로 선택 — 대규모 변경이면 4축, 문서 전용이면 생략) 보안 축만 네이티브 우선으로 둠. **드리프트가 아니라 문서화된 의도적 분기임**
 
 11. **에이전트 등록**: `.claude-plugin/plugin.json`의 `agents` 목록이 기본 스캔(`agents/` 하위 모든 `.md` 재귀 로드)을 대체함 — 새 에이전트는 이 목록에 추가해야 로드되며, README·`_shared/` 같은 비에이전트 문서는 넣지 않음. 목록이 없으면 비에이전트 문서도 frontmatter 없이 파일명으로 로드되어 호출 가능한 가짜 에이전트가 됨. `validate-agents.mjs`가 목록과 frontmatter 보유 파일의 일치를 검사함. `claude plugin validate`는 목록과 무관하게 `agents/` 하위 전체를 검사하므로 비에이전트 문서의 frontmatter 경고는 남음 — 로드에는 영향 없음 (2026-10-19 실측)
 

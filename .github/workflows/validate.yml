@@ -16,3 +16,5 @@ jobs:
         run: node scripts/generate-codex-agents.mjs --check
       - name: Check plugin manifest versions are in sync
         run: bash scripts/bump-version.sh --check
+      - name: Check the session-start hook honors the session_router option
+        run: bash tests/hooks/test-session-start.sh
