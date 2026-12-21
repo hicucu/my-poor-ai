@@ -19,7 +19,7 @@ import { join } from 'path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 
-// 모델 별칭 + 풀 모델 ID(claude-opus-5 등). 별칭만 허용하면 특정 버전 고정이 불가능하다.
+// 모델 별칭 + 풀 모델 ID(`claude-<급>-<버전>` 형식). 별칭만 허용하면 특정 버전 고정이 불가능하다.
 const MODEL_ALIASES = new Set(['haiku', 'sonnet', 'opus', 'fable', 'inherit']);
 const MODEL_ID = /^claude-[a-z0-9][a-z0-9.-]*$/;
 

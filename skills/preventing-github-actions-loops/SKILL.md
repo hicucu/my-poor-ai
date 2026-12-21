@@ -1,6 +1,6 @@
 ---
 name: preventing-github-actions-loops
-description: "Use when writing, editing, or reviewing GitHub Actions workflows (.github/workflows/*.yml) to prevent or detect infinite loops / self-triggering cycles — cases where a workflow's outputs (commits/pushes, pull requests, issue comments, tags/releases, dispatch) re-trigger another workflow (action A triggers B, and B triggers A again). Triggers: writing CI/CD workflows that push commits or open PRs, \"create/write a workflow\", \"inspect workflows\", \"prevent infinite loops\", \"check for circular triggers\", \"audit workflows\", \"recursive workflow\", \"workflow_run loop\"."
+description: "Use when writing, editing, or reviewing GitHub Actions workflows (.github/workflows/*.yml) to prevent or detect infinite loops / self-triggering cycles — cases where a workflow's outputs (commits/pushes, pull requests, issue comments, tags/releases, dispatch) re-trigger another workflow (action A triggers B, and B triggers A again). Includes creating, auditing, or debugging workflows that push commits, open PRs, or use workflow_run."
 ---
 
 # GitHub Actions 무한루프 방지·점검

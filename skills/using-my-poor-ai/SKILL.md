@@ -8,11 +8,7 @@ description: Use at the start of every conversation, and when deciding which ski
 </SUBAGENT-STOP>
 
 <EXTREMELY-IMPORTANT>
-현재 작업에 어떤 스킬이 적용될 가능성이 1%라도 있다면, 반드시 해당 스킬을 호출해야 함.
-
-스킬이 작업에 해당된다면 선택의 여지가 없음. 반드시 사용해야 함.
-
-이것은 협상 불가임. 선택 사항이 아님. 스스로 합리화하여 빠져나갈 수 없음.
+현재 작업에 어떤 스킬이 적용될 가능성이 1%라도 있다면, 해당 스킬을 호출해 확인함.
 </EXTREMELY-IMPORTANT>
 
 ## 지침 우선순위
@@ -230,9 +226,6 @@ Claude Code에서는 위 에이전트 체인이 복잡 경로의 정본임. 다�
 ```dot
 digraph skill_flow {
     "사용자 메시지 수신" [shape=doublecircle];
-    "EnterPlanMode 직전인가?" [shape=doublecircle];
-    "이미 brainstorming 했는가?" [shape=diamond];
-    "brainstorming 스킬 호출" [shape=box];
     "적용 가능한 스킬이 있는가?" [shape=diamond];
     "Skill 도구 호출" [shape=box];
     "안내: '[목적]을 위해 [스킬] 사용'" [shape=box];
@@ -240,11 +233,6 @@ digraph skill_flow {
     "항목별로 할 일 생성 (작업 추적 도구 또는 체크리스트)" [shape=box];
     "스킬을 정확히 따름" [shape=box];
     "응답 (명확화 질문 포함)" [shape=doublecircle];
-
-    "EnterPlanMode 직전인가?" -> "이미 brainstorming 했는가?";
-    "이미 brainstorming 했는가?" -> "brainstorming 스킬 호출" [label="아니오"];
-    "이미 brainstorming 했는가?" -> "적용 가능한 스킬이 있는가?" [label="예"];
-    "brainstorming 스킬 호출" -> "적용 가능한 스킬이 있는가?";
 
     "사용자 메시지 수신" -> "적용 가능한 스킬이 있는가?";
     "적용 가능한 스킬이 있는가?" -> "Skill 도구 호출" [label="예, 1%라도"];
