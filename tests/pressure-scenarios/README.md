@@ -37,7 +37,6 @@ claude < {scenario}.md
 | `brainstorming-pressure.md` | `my-poor-ai:brainstorming`                  |
 | `pipeline-dispatch.md`      | `using-my-poor-ai` 복잡도 분류              |
 | `which-way-should-i-go-pressure.md` | `my-poor-ai:which-way-should-i-go`  |
-| `socratic-plan-review-pressure.md`  | `my-poor-ai:socratic-plan-review`   |
 | `worktree-native-preference-pressure.md` | `my-poor-ai:using-git-worktrees` |
 | `plan-review-gate-pressure.md` | `my-poor-ai:subagent-driven-development` (착수 전 검토 게이트) |
 | `doc-labeling-pressure.md`  | `my-poor-ai:doc-labeling-rules` + `agents/_shared/doc-labeling.md` (서브에이전트 실측, RED 3/3 위반 → GREEN 3/3 준수) |

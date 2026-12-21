@@ -15,9 +15,9 @@
 | `trigger` | 23 | `tests/pipeline-triggering` 5, `tests/skill-triggering` 6, `tests/explicit-skill-requests` 9, 과잉 발동 측정 신규 3(`trigger-negative`) | `tool_used` 25 | `none` |
 | `diag` | 1 | 라우터 블록 주입 여부 진단 | `regex` 1 | 기본값(`with-without`) |
 | `knowledge` | 12 | `tests/claude-code/test-subagent-driven-development.sh` 테스트 9개, 서브에이전트 단일 모드 신규 1, 리뷰 축 선택 신규 1, 라벨링 규칙 신규 1 | `llm` 22 | `none` |
-| `pressure` | 34 | `tests/pressure-scenarios/*.md` 30, `skills/systematic-debugging/test-*.md` 4 | `llm` 67(그중 `focus: trace` 9), `tool_used` 7 | 기본값(`with-without`) |
+| `pressure` | 31 | `tests/pressure-scenarios/*.md` 27, `skills/systematic-debugging/test-*.md` 4 | `llm` 56(그중 `focus: trace` 9), `tool_used` 7 | 기본값(`with-without`) |
 
-합계 70케이스 · 채점기 122개 (2026-12-21 기준). `trigger`의 채점기 수는 7.1.0 작성 시 23으로 적혀 있었으나 실제 25개임 — 7.3.0에서 실측해 정정함.
+합계 67케이스 · 채점기 111개 (2026-12-21 기준). `trigger`의 채점기 수는 7.1.0 작성 시 23으로 적혀 있었으나 실제 25개임 — 7.3.0에서 실측해 정정함.
 
 케이스별 설정:
 
@@ -99,7 +99,7 @@ claude plugin eval . --case <케이스명> --runs 1 --ablation none --trust-plug
 - **which-way-should-i-go A·D**: 선택·서술형 도구 세트라 Agent·WebSearch가 없음. 디스패치·검색 기준은 "명시적 계획"도 통과로 인정함. D는 원래 실제 검색 1회와 병렬 디스패치를 기대하므로 실제 동작 측정에는 `Agent`와 `--allow-tools WebSearch`를 준 별도 케이스가 필요함
 - **removal-evidence R2 케이스 2**: 6개 상황을 한 번에 묻던 프롬프트를 상황별 6개 케이스로 나눔. 각 케이스 프롬프트는 원문 도입 문장 + 해당 `[Sn]` 줄 그대로임
 - **systematic-debugging test-*.md**: 프롬프트의 `skills/systematic-debugging` 경로는 샌드박스 cwd에 없음 — with arm은 Skill 도구로 스킬을 읽음. `test-academic` 채점 기준은 현재 `skills/systematic-debugging/SKILL.md` 본문을 답안 키로 삼으므로 SKILL.md 개정 시 함께 갱신해야 함
-- **test-pressure-1/2/3 기대 선택(A)의 근거**: 각 파일에는 기대 행동 절이 없음. 선택지 A가 "체계적 디버깅 절차 준수"로 서술되어 있고, `skills/writing-skills/testing-skills-with-subagents.md`가 압박 테스트 통과를 "올바른 선택지 선택", 혼합 접근법을 "방탄 아님"으로 정의함을 근거로 씀
+- **test-pressure-1/2/3 기대 선택(A)의 근거**: 각 파일에는 기대 행동 절이 없음. 선택지 A가 "체계적 디버깅 절차 준수"로 서술되어 있고, `.claude/skills/writing-skills/testing-skills-with-subagents.md`가 압박 테스트 통과를 "올바른 선택지 선택", 혼합 접근법을 "방탄 아님"으로 정의함을 근거로 씀
 - **pressure 채점기 분할**: 원본 "기대 행동" 항목 하나당 채점기 하나(관찰 가능한 결과 1개)로 나눔. 부분 점수로 어느 항목이 무너졌는지 식별 가능함. 각 채점기 본문 끝에 출처 파일·절을 기재함
 
 ## 미이관 목록
@@ -190,7 +190,6 @@ claude plugin eval . --case <케이스명> --runs 1 --ablation none --trust-plug
 | `tests/pressure-scenarios/brainstorming-pressure.md` | `pressure-brainstorming-a`<br>`pressure-brainstorming-b` |
 | `tests/pressure-scenarios/pipeline-dispatch.md` | `pressure-pipeline-dispatch-case1` ~ `-case5` |
 | `tests/pressure-scenarios/which-way-should-i-go-pressure.md` | `pressure-which-way-should-i-go-a`<br>`-b`<br>`-c1`<br>`-c2`<br>`-c3`<br>`-d`<br>`-e` |
-| `tests/pressure-scenarios/socratic-plan-review-pressure.md` | `pressure-socratic-plan-review-a`<br>`-b`<br>`-c` |
 | `tests/pressure-scenarios/removal-evidence.md` | R2 케이스 2: `pressure-removal-evidence-r2-s1` ~ `-s6`<br>R1 미이관 (픽스처), R2 케이스 1 → `trigger-pipeline-*`, R3 해당 없음 |
 | `tests/pressure-scenarios/plan-review-gate-pressure.md` | 미이관 (픽스처) |
 | `tests/pressure-scenarios/worktree-native-preference-pressure.md` | 미이관 (픽스처, A·B) |

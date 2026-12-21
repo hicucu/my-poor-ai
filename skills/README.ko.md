@@ -2,7 +2,7 @@
 
 [English](README.md) | **한국어**
 
-스킬 디렉토리 22개. 각 스킬 `SKILL.md`의 frontmatter `description`이 실제 트리거 조건이며, 이 문서는 개발 단계별로 묶은 빠른 색인임. 수정 전에는 `skills/writing-skills/` 참조 필수.
+스킬 디렉토리 18개. 각 스킬 `SKILL.md`의 frontmatter `description`이 실제 트리거 조건이며, 이 문서는 개발 단계별로 묶은 빠른 색인임. 수정 전에는 `.claude/skills/writing-skills/` 참조 필수 — 이 저장소 기여자용 스킬 작성 가이드로, 플러그인 배포 대상이 아님.
 
 두 종류가 함께 있으며, 차이는 **누가 시작하는가**임:
 
@@ -18,7 +18,6 @@
 | [`brainstorming`](brainstorming/) | 창작 작업(기능 추가·기능 수정) 전 필수 — 구현 전 대화로 의도·요구사항·설계를 탐색 |
 | [`which-way-should-i-go`](which-way-should-i-go/) | 무엇을 브레인스토밍할지조차 정하기 어려울 때, 검증된 접근법 2~3가지를 병렬 웹 조사로 비교 |
 | [`writing-plans`](writing-plans/) | 컨텍스트 없는 엔지니어를 가정하고 한 입 크기 작업으로 나눈 종합 구현 플랜 작성 |
-| [`socratic-plan-review`](socratic-plan-review/) | 실행 전 7개 카테고리의 구조화된 소크라테스식 질문으로 복잡한 플랜 검증 |
 
 ## 구현
 
@@ -50,13 +49,11 @@
 | --- | --- |
 | [`sync-docs-from-diff`](sync-docs-from-diff/) | 브랜치 diff를 분석해 README/docs/인라인 문서 갱신을 제안, 사용자 승인 후에만 적용 |
 | [`doc-labeling-rules`](doc-labeling-rules/) | 라벨(`A1`·`REQ-3`·`#4`)을 해소 가능한 상태로 유지 — 쓰기 전에 정의하고, 인용할 때 내용을 동반하고, 추적되지 않는 문서의 라벨을 추적되는 문서로 옮기지 않음. `agents/_shared/doc-labeling.md`가 같은 규칙의 에이전트용 체크리스트이므로 함께 수정함 |
-| [`preventing-github-actions-loops`](preventing-github-actions-loops/) | GitHub Actions 워크플로우의 자기 트리거 순환(무한루프) 탐지·방지 |
 
 ## 메타
 
 | 스킬 | 역할 |
 | --- | --- |
-| [`writing-skills`](writing-skills/) | 프로세스 문서에 적용한 TDD — 스킬 작성·수정·검증 방법 |
 | [`using-my-poor-ai`](using-my-poor-ai/) | 요청 분류와 파이프라인 계약. 옆의 `router.md`가 SessionStart 훅이 주입하는 압축 블록임. 둘 다 라우팅 규칙을 담으므로 함께 수정함 |
 
 ## 커맨드
@@ -66,6 +63,5 @@
 | 스킬 | 역할 | 모델 자동 발동 |
 | --- | --- | --- |
 | [`my-poor-ai`](my-poor-ai/) | 요청을 알맞은 파이프라인(DEBUG/SIMPLE/FULL)으로 라우팅하는 진입점 | 가능 |
-| [`roles`](roles/) | 역할 프리셋 카탈로그 — 역할명(architect/builder/debugger/reviewer)을 스킬 번들로 라우팅 | 가능 |
 | [`code-review`](code-review/) | 아키텍처·성능 축 검토 + 네이티브 `/security-review`·`/code-review` 통합, `REVIEW.md` 초안 생성 | 가능 |
 | [`codex-setup`](codex-setup/) | 이 플러그인의 에이전트를 `~/.codex/config.toml`에 등록 | **차단** — 프로젝트 외부 기록 |

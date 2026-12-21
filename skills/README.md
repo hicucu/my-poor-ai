@@ -2,7 +2,7 @@
 
 **English** | [한국어](README.ko.md)
 
-22 skill directories. Each skill's `SKILL.md` frontmatter `description` is the actual trigger condition; this page is a quick index grouped by development phase. See `skills/writing-skills/` before editing any of these.
+18 skill directories. Each skill's `SKILL.md` frontmatter `description` is the actual trigger condition; this page is a quick index grouped by development phase. See `.claude/skills/writing-skills/` before editing any of these — that skill-authoring guide is for contributors to this repository and is not shipped with the plugin.
 
 Two kinds live here, and the difference is who starts them:
 
@@ -18,7 +18,6 @@ Both are the same file format. Claude Code merged custom commands into skills, s
 | [`brainstorming`](brainstorming/) | Must-use before any creative work — explores intent, requirements, and design through dialogue before implementation. |
 | [`which-way-should-i-go`](which-way-should-i-go/) | Compares 2–3 generationally-proven approaches via parallel web research before deciding what to even brainstorm. |
 | [`writing-plans`](writing-plans/) | Writes a comprehensive, bite-sized implementation plan assuming a context-free, taste-questionable engineer. |
-| [`socratic-plan-review`](socratic-plan-review/) | Validates a complex plan via 7 categories of structured Socratic questioning before execution. |
 
 ## Implementation
 
@@ -50,13 +49,11 @@ Both are the same file format. Claude Code merged custom commands into skills, s
 | --- | --- |
 | [`sync-docs-from-diff`](sync-docs-from-diff/) | Analyzes a branch diff to propose README/docs/inline doc updates, applied only after user review. |
 | [`doc-labeling-rules`](doc-labeling-rules/) | Keeps labels (`A1`, `REQ-3`, `#4`) resolvable — defined before use, quoted with their content, and never carried into a tracked document from an untracked one. `agents/_shared/doc-labeling.md` is the agent-facing checklist of the same rules, so change them together. |
-| [`preventing-github-actions-loops`](preventing-github-actions-loops/) | Detects and prevents self-triggering GitHub Actions workflow cycles. |
 
 ## Meta
 
 | Skill | What it does |
 | --- | --- |
-| [`writing-skills`](writing-skills/) | TDD applied to process documents — how to author, edit, and validate a skill. |
 | [`using-my-poor-ai`](using-my-poor-ai/) | Request classification and pipeline contracts. `router.md` beside it is the compact block the SessionStart hook injects. Both state the routing rules, so change them together. |
 
 ## Commands
@@ -66,6 +63,5 @@ Invoked as `/my-poor-ai:{name}`.
 | Skill | What it does | Model-invocable |
 | --- | --- | --- |
 | [`my-poor-ai`](my-poor-ai/) | Entry point that routes any request into the right pipeline (DEBUG / SIMPLE / FULL). | Yes |
-| [`roles`](roles/) | Role-preset catalog — routes a role name (architect / builder / debugger / reviewer) to its skill bundle. | Yes |
 | [`code-review`](code-review/) | Reviews the architecture and performance axes, folds in native `/security-review` and `/code-review`, and can scaffold a `REVIEW.md`. | Yes |
 | [`codex-setup`](codex-setup/) | Registers this plugin's agents in `~/.codex/config.toml`. | **No** — writes outside the project |

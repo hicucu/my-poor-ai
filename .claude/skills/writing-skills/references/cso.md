@@ -34,7 +34,7 @@ Claude가 검색할 단어 사용:
 - 세션 시작 훅이 주입하는 블록 (이 플러그인의 `skills/using-my-poor-ai/router.md`) — 모든 대화에 들어감. 판단에 필요한 것만 두고 상세는 스킬로 위임
 - 모델이 호출할 수 있는 모든 스킬의 `description`·`when_to_use` — 모든 대화의 스킬 목록에 들어감 (`references/frontmatter.md`)
 
-**호출 시 비용이 드는 곳:** SKILL.md 본문. 500줄 미만 유지 (`anthropic-best-practices.md`), 넘으면 보조 파일로 분리.
+**호출 시 비용이 드는 곳:** SKILL.md 본문. 500줄 미만 유지 (Anthropic 공식 스킬 작성 모범 사례), 넘으면 보조 파일로 분리.
 
 **기법:**
 

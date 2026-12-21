@@ -18,7 +18,7 @@ It told me there was some whole checklist for open-sourcing this, so I said sure
 
 ## Why My Poor AI
 
-AI coding agents are fast but undisciplined: they fix symptoms instead of root causes, skip tests under pressure, and declare victory without verification. my-poor-ai counters this with **22 skills** — 18 process rules the agent must follow plus 4 task commands you invoke — and **16 subagents** (single-responsibility workers), wired together by an orchestrator that classifies each request and enforces the matching pipeline.
+AI coding agents are fast but undisciplined: they fix symptoms instead of root causes, skip tests under pressure, and declare victory without verification. my-poor-ai counters this with **18 skills** — 15 process rules the agent must follow plus 3 task commands you invoke — and **16 subagents** (single-responsibility workers), wired together by an orchestrator that classifies each request and enforces the matching pipeline.
 
 ## Quick Start
 
@@ -71,7 +71,6 @@ On every user request, before acting, answering, or asking clarifying questions,
 - When there are two or more independent tasks, consider `my-poor-ai:dispatching-parallel-agents`.
 - When work is finished or ready to merge, use `my-poor-ai:finishing-a-development-branch`.
 - When receiving code review feedback, do not accept it blindly — verify it technically with `my-poor-ai:receiving-code-review`.
-- When writing, editing, or reviewing GitHub Actions workflows, use `my-poor-ai:preventing-github-actions-loops`.
 ```
 
 ## How It Works
@@ -80,29 +79,18 @@ Every request is classified into one of three pipelines:
 
 | Path       | Trigger                                  | Pipeline                                                        |
 | ---------- | ---------------------------------------- | --------------------------------------------------------------- |
-| **DEBUG**  | Bugs, errors, unexpected behavior        | GOAL.md → systematic-debugging → verification                   |
-| **SIMPLE** | 1–2 files, no design decisions, < 10 min | GOAL.md → TDD → verification                                    |
+| **DEBUG**  | Bugs, errors, unexpected behavior        | success criteria → systematic-debugging → verification          |
+| **SIMPLE** | 1–2 files, no design decisions, < 10 min | success criteria → TDD → verification                           |
 | **FULL**   | New features, complex changes            | brainstorming → planning → parallel development → 4-way review  |
 
 The FULL path runs a 5-phase multi-agent pipeline: a brainstorming agent produces a design document (user approval gate), a planning agent decomposes it into TDD task specs, developer agents implement specs in parallel groups, and a review orchestrator runs up to four review axes in parallel — architecture, performance, and style reviewers plus the native `/security-review` (a security reviewer agent stands in when it can't run) — picking axes by change size and content (security and style for any code change, all four for large changes or on request, none for docs-only changes), aggregates findings, and dispatches parallel issue-fixers.
 
 ## Core Components
 
-- **22 skills, all invocable as `/my-poor-ai:{name}`** — 18 process skills (TDD, systematic debugging, brainstorming, plan writing, code review, subagent-driven execution, doc sync, doc labeling, worktree isolation, skill authoring) and 4 task commands (the `my-poor-ai` entry point, `code-review`, `roles`, and `codex-setup`). Claude loads process skills automatically when the request matches; `codex-setup`, which writes outside the project, sets `disable-model-invocation` so only you can start it
+- **18 skills, all invocable as `/my-poor-ai:{name}`** — 15 process skills (TDD, systematic debugging, brainstorming, plan writing, code review, subagent-driven execution, doc sync, doc labeling, worktree isolation) and 3 task commands (the `my-poor-ai` entry point, `code-review`, and `codex-setup`). Claude loads process skills automatically when the request matches; `codex-setup`, which writes outside the project, sets `disable-model-invocation` so only you can start it
 - **16 subagents** — project-context capture, a 5-agent docs suite, a 6-agent review group, and a 4-agent subagent-driven flow; each with a single responsibility and an explicit I/O contract (see `AGENTS.md`)
-- **Session handoff** — `HANDOFF.md` records narrative context at spec/phase completion so a fresh session can pick up mid-pipeline; `GOAL.md` tracks goal and success criteria as a completion gate
-- **Multi-platform** — Claude Code first; agent definitions auto-generated for Codex (`.codex/agents/`) and tool mappings for Copilot CLI and Gemini CLI (the Copilot, Gemini, and Cursor mappings date from 2026-07 and are not verified against current releases)
-
-## Role Presets
-
-Not sure which skill to start with? `/my-poor-ai:roles` maps common roles to skill bundles:
-
-| Role          | Bundle                                                              |
-| ------------- | ------------------------------------------------------------------- |
-| **Architect** | brainstorming → writing-plans → socratic-plan-review                 |
-| **Builder**   | test-driven-development → subagent-driven-development → finishing    |
-| **Debugger**  | systematic-debugging → verification-before-completion                |
-| **Reviewer**  | requesting-code-review / receiving-code-review / `/my-poor-ai:code-review` + native `/code-review` |
+- **Session handoff** — `HANDOFF.md` records narrative context at spec/phase completion so a fresh session can pick up mid-pipeline; the goal and success criteria stated at the start serve as the completion gate, and only work that spans sessions writes them to `GOAL.md`
+- **Claude Code and Codex** — Claude Code first; agent definitions auto-generated for Codex (`.codex/agents/`) with a tool mapping in `skills/using-my-poor-ai/references/codex-tools.md`
 
 ## `/my-poor-ai:code-review` vs the bundled `/code-review`
 
@@ -133,8 +121,8 @@ my-poor-ai/
 ├── .claude-plugin/        # marketplace + plugin manifests
 ├── .codex/agents/         # auto-generated Codex agent definitions (do not edit)
 ├── agents/                # 16 subagent definitions (single source of truth)
-├── hooks/                 # SessionStart hooks (Claude Code; Cursor mapping unverified)
-├── skills/                # 22 skill directories (18 process + 4 commands)
+├── hooks/                 # SessionStart hook (Claude Code)
+├── skills/                # 18 skill directories (15 process + 3 commands)
 ├── scripts/               # CI validators + Codex mirror generator
 ├── evals/                 # claude plugin eval suite (trigger · knowledge · pressure)
 ├── tests/                 # fixture and multi-turn shell runners + scenario records
@@ -171,7 +159,7 @@ Test-first development. Systematic process over guessing. Evidence-based complet
 
 ## Contributing
 
-Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). All changes must pass the CI validators, and skill changes require behavioral pressure-testing (see `skills/writing-skills/`).
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). All changes must pass the CI validators, and skill changes require behavioral pressure-testing (see `.claude/skills/writing-skills/`).
 
 Most repository documentation is written in Korean (the maintainer's working language); English issues and PRs are fully welcome.
 

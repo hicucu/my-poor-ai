@@ -17,7 +17,7 @@ description: Use when creating a new skill, editing an existing skill, or valida
 
 **필수 배경:** 이 스킬을 사용하기 전에 my-poor-ai:test-driven-development를 반드시 이해해야 함. 해당 스킬이 근본적인 RED-GREEN-REFACTOR 사이클을 정의함. 이 스킬은 TDD를 문서에 적용.
 
-**공식 가이드:** Anthropic의 공식 스킬 작성 모범 사례는 anthropic-best-practices.md를 참조. 이 문서는 이 스킬의 TDD 중심 접근 방식을 보완하는 추가 패턴과 가이드라인을 제공.
+**공식 가이드:** Anthropic의 공식 스킬 작성 모범 사례는 [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)를 참조 (번역 사본은 노후 방지를 위해 두지 않음). 이 문서는 이 스킬의 TDD 중심 접근 방식을 보완하는 추가 패턴과 가이드라인을 제공.
 
 ## 스킬이란?
 
@@ -328,7 +328,6 @@ TDD 사이클 따르기:
 | `references/checklist.md` | 스킬 생성 체크리스트 |
 | `testing-skills-with-subagents.md` | 서브에이전트 수동 압박 테스트 방법론 |
 | `persuasion-principles.md` | 설득 원칙 연구 기반 |
-| `anthropic-best-practices.md` | Anthropic 공식 스킬 작성 모범 사례 (번역) |
 
 ## 결론
 

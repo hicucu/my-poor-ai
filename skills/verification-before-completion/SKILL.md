@@ -37,7 +37,7 @@ description: Use just before claiming work is complete, fixed, or passing, and b
 단계를 건너뛰는 것 = 검증이 아닌 거짓말
 ```
 
-**GOAL.md가 있으면:** 위 게이트 함수를 GOAL.md의 각 성공 기준 항목에도 동일하게 적용함. 항목마다 증거로 대조하여 전부 충족됐을 때만 "목표 달성"을 주장함. (GOAL.md가 없으면 이 단계는 건너뜀.)
+**성공 기준이 있으면** (착수 시 응답에 명시했거나 `GOAL.md`에 기록한 것): 위 게이트 함수를 각 성공 기준 항목에도 동일하게 적용함. 항목마다 증거로 대조하여 전부 충족됐을 때만 "목표 달성"을 주장함.
 
 ## 흔한 실패
 
@@ -50,7 +50,7 @@ description: Use just before claiming work is complete, fixed, or passing, and b
 | 회귀 테스트 작동 | RED-GREEN 사이클 검증       | 테스트 한 번 통과           |
 | 에이전트 완료    | VCS diff가 변경 사항 표시   | 에이전트가 "성공" 보고      |
 | 요구사항 충족    | 항목별 체크리스트           | 테스트 통과                 |
-| 목표 달성        | GOAL.md 성공 기준 전부 충족 | 일부만 충족, 추정           |
+| 목표 달성        | 성공 기준 전부 충족         | 일부만 충족, 추정           |
 
 ## 위험 신호 - 멈춤
 
@@ -106,10 +106,10 @@ description: Use just before claiming work is complete, fixed, or passing, and b
 ❌ "테스트 통과, 단계 완료"
 ```
 
-**목표 (GOAL.md):**
+**목표 (성공 기준):**
 
 ```
-✅ GOAL.md 성공 기준 항목별로 실제 증거 대조 → 전부 충족 확인 후 완료 주장
+✅ 성공 기준 항목별로 실제 증거 대조 → 전부 충족 확인 후 완료 주장
 ❌ "목표 달성" (성공 기준 일부만 확인, 추정)
 ```
 

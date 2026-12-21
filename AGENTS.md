@@ -20,6 +20,15 @@
 
 **모델 배정**: 각 에이전트 파일의 frontmatter `model` 필드가 정본임 (이 문서에는 개별 값을 중복 기재하지 않음). 배정 원칙: 탐색·문서 제안·파일 단위 수정 워커(project-context, 문서 업데이터 3종, issue-fixer)는 haiku, 판단 중심 리뷰·계획·합성은 역할 무게에 따라 sonnet/opus. 추론 강도(`effort`)는 diff 리뷰어 4종(architecture·security·performance·style)만 frontmatter에 `high`로 고정함 — 지정하지 않은 서브에이전트는 보통 부모 세션의 강도를 물려받으므로, max 세션에서는 리뷰어도 max로 돎. 2026-10-19 측정(결함 11개를 심은 diff, security-reviewer 1회씩): 상속(max) 90,892 토큰·496초, `high` 21,439 토큰·37초, 탐지는 둘 다 11/11. 나머지 에이전트는 고정하지 않고 호출 시 Agent의 `effort` 파라미터로 지정할 수 있음 (`subagent-driven-development` 「모델 선택」 참조).
 
+**모델 급 표기**: 문서·측정 기록에서 모델은 버전 없이 급으로 표기함 — 버전은 세대 교체 때마다 낡기 때문임. 다른 하네스의 대응 모델:
+
+| 급                 | frontmatter 별칭 | Codex 대응 |
+| ------------------ | ---------------- | ---------- |
+| Fable (프론티어급) | `fable`          | Astra      |
+| Opus급             | `opus`           | Sol        |
+| Sonnet급           | `sonnet`         | Terra      |
+| Haiku급            | `haiku`          | 없음       |
+
 ---
 
 ## 공통 인프라 에이전트 (1개)
@@ -167,7 +176,7 @@ Step 5 (파일별 병렬 — 단일 응답 동시 호출)
 
 | 파일      | 생성 주체            | 역할                                  |
 | --------- | -------------------- | ------------------------------------- |
-| `GOAL.md` | 작업자(소프트 게이트) | 목표 + 성공 기준 — 완료 검증 시 대조 |
+| `GOAL.md` | 작업자(세션을 넘기는 SIMPLE·DEBUG 작업만) | 목표 + 성공 기준 — 완료 검증 시 대조 |
 
 **리뷰 — `review-{branch-slug}/`**
 
@@ -224,4 +233,4 @@ Step 5 (파일별 병렬 — 단일 응답 동시 호출)
 
     **제외**: 리뷰어 4종(architecture·security·performance·style)·`issue-fixer`·`project-context`. 이들의 산출물은 `_workspaces/` 밖으로 나가지 않고 `review-aggregator`가 받아 통합하므로, 사람 대면 직전 홉인 aggregator에서 라벨에 정의를 붙이는 것으로 충분함. **드리프트가 아니라 문서화된 경계임** — 리뷰어 축 파일이 라벨만 넘겨도 aggregator가 `라벨 + 제목 + 한 줄 설명`으로 정의할 책임을 짐
 
-    2026-12-09 실측(Opus 5, `readme-updater`, 동일 픽스처·동일 프롬프트, 팔별 3회): 공유 계약 없이 제안 패치에 라벨 토큰 12·11·23개, 그중 1회는 추적되는 `README.md` 본문에 `see issue A1`을 넣음. 계약 적용 후 3회 모두 0개이며 지적 내용은 서술로 유지됨(패치 68~91줄). 판정은 디스크의 패치 파일을 grep해서 냈음 — `tests/pressure-scenarios/doc-labeling-pressure.md`
+    2026-12-09 실측(Opus급, `readme-updater`, 동일 픽스처·동일 프롬프트, 팔별 3회): 공유 계약 없이 제안 패치에 라벨 토큰 12·11·23개, 그중 1회는 추적되는 `README.md` 본문에 `see issue A1`을 넣음. 계약 적용 후 3회 모두 0개이며 지적 내용은 서술로 유지됨(패치 68~91줄). 판정은 디스크의 패치 파일을 grep해서 냈음 — `tests/pressure-scenarios/doc-labeling-pressure.md`

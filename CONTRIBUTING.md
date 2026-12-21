@@ -4,7 +4,7 @@ Issues and pull requests are welcome. This document explains how to contribute w
 
 ## Ground Rules
 
-1. **Skills are code, not prose.** Every skill file shapes agent behavior. Carefully tuned content (Red Flags tables, rationalization lists, key phrases) must not be changed without behavioral evidence — see `skills/writing-skills/SKILL.md` for the RED–GREEN–REFACTOR methodology.
+1. **Skills are code, not prose.** Every skill file shapes agent behavior. Carefully tuned content (Red Flags tables, rationalization lists, key phrases) must not be changed without behavioral evidence — see `.claude/skills/writing-skills/SKILL.md` for the RED–GREEN–REFACTOR methodology.
 2. **`agents/*.md` is the single source of truth.** Never edit `.codex/agents/*.toml` by hand — they are generated. After changing any `agents/*.md`, run `node scripts/generate-codex-agents.mjs` and commit the regenerated tomls.
 3. **Korean documentation convention.** Repository docs are written in Korean with noun-ending sentences (명사형 종결: -함/-됨/-임). English contributions are welcome in issues and PR descriptions; if you change Korean docs, keep the ending style consistent. The README and this file are English.
 4. **YAGNI.** Don't add features or refactors beyond the scope of the issue you're addressing. Propose discovered improvements as separate issues.
@@ -42,7 +42,7 @@ See `tests/README.md` for the full suite catalog (deterministic, LLM-behavioral,
 
 | Component | Guide |
 | --------- | ----- |
-| New skill | `skills/writing-skills/SKILL.md` — includes testing methodology |
+| New skill | `.claude/skills/writing-skills/SKILL.md` — includes testing methodology |
 | New agent | `AGENTS.md` "공통 에이전트 작성 규칙" — the invariants there (single responsibility, relative paths, no hardcoding, validator pass, Codex mirror regeneration, registration in the `agents` list of `.claude-plugin/plugin.json`, …) |
 | New command | Add `skills/<name>/SKILL.md` (frontmatter `name` must match the directory) and register it in `skills/README.md` and `skills/README.ko.md` |
 
