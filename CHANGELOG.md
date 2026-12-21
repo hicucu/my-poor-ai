@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 8.0.0
 
 ### Added
 
@@ -20,7 +20,7 @@
 - **Prompt audit (Opus-class target).** `using-my-poor-ai` drops two lines that restated the "1%" skill gate as pressure ("no choice", "non-negotiable") and keeps the measured gate sentence. Its skill-flow graph no longer sends plan mode through the `brainstorming` skill, which the agent chain had replaced. `writing-skills/persuasion-principles.md` recommends plain imperatives with reasons, keeping emphasis for one rule a pressure test shows is ignored. The `sync-docs-from-diff` description replaces its list of trigger phrases with the intent they share.
 - **Model names are written by class, without versions.** `AGENTS.md` adds a table mapping Fable (frontier), Opus, Sonnet and Haiku classes to their frontmatter aliases and Codex counterparts (Astra, Sol, Terra; none for Haiku). Measurement notes and grader comments now say "Opus-class" instead of a version.
 
-### Removed
+### Breaking
 
 - **`/my-poor-ai:roles` is gone** (37 lines). Each preset only invoked a single entry skill, the same way the `docs` preset did before 6.0.0 removed it, and the architect preset sent design work to the `brainstorming` skill rather than the FULL path's `brainstorming-agent`.
 - **`preventing-github-actions-loops` is gone** (83 lines). It is specific to one tool and no pipeline used it, which is the rule `CLAUDE.md` sets for skills that belong outside the plugin (the reason `graphify-setup` left in 6.0.0).
