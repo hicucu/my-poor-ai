@@ -266,9 +266,9 @@ for (const rel of allMd) {
 }
 
 // ---------- 5. hooks 매니페스트 → 스크립트 실재 ----------
-// hooks.json/hooks-cursor.json이 참조하는 hooks/ 스크립트가 실제로 존재해야 함 —
+// hooks.json이 참조하는 hooks/ 스크립트가 실제로 존재해야 함 —
 // 고아 훅 래퍼·깨진 진입점 재발 방지.
-for (const manifest of ['hooks/hooks.json', 'hooks/hooks-cursor.json']) {
+for (const manifest of ['hooks/hooks.json']) {
   if (!existsSync(join(ROOT, manifest))) continue;
   const text = readFileSync(join(ROOT, manifest), 'utf8');
   for (const m of text.matchAll(/([A-Za-z0-9_-]+\.(?:mjs|sh|cmd))|(?:hooks\/)([A-Za-z0-9_-]+)(?=["' ])/g)) {

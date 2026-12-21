@@ -18,7 +18,7 @@
 
 ## 왜 My Poor AI인가
 
-AI 코딩 에이전트는 빠르지만 규율이 없음: 근본 원인 대신 증상을 고치고, 압박 속에서 테스트를 건너뛰고, 검증 없이 완료를 선언함. my-poor-ai는 **스킬 22개**(에이전트가 따라야 할 프로세스 규칙 18개 + 사용자가 호출하는 커맨드 4개)와 **서브에이전트 16개**(단일 책임 워커)를 오케스트레이터로 엮어 요청마다 맞는 파이프라인을 강제함.
+AI 코딩 에이전트는 빠르지만 규율이 없음: 근본 원인 대신 증상을 고치고, 압박 속에서 테스트를 건너뛰고, 검증 없이 완료를 선언함. my-poor-ai는 **스킬 18개**(에이전트가 따라야 할 프로세스 규칙 15개 + 사용자가 호출하는 커맨드 3개)와 **서브에이전트 16개**(단일 책임 워커)를 오케스트레이터로 엮어 요청마다 맞는 파이프라인을 강제함.
 
 ## 빠른 시작
 
@@ -71,7 +71,6 @@ Codex에는 SessionStart 훅이 없으므로, 전역 지침 파일 `~/.codex/AGE
 - 독립적인 작업이 둘 이상이면 `my-poor-ai:dispatching-parallel-agents`를 검토한다.
 - 작업이 끝나거나 병합 단계라면 `my-poor-ai:finishing-a-development-branch`를 사용한다.
 - 기존 리뷰 의견을 받았을 때는 바로 수용하지 말고 `my-poor-ai:receiving-code-review`로 기술적으로 검증한다.
-- GitHub Actions 워크플로를 만들거나 수정·검토할 때는 `my-poor-ai:preventing-github-actions-loops`를 사용한다.
 ```
 
 ## 동작 방식
@@ -80,29 +79,18 @@ Codex에는 SessionStart 훅이 없으므로, 전역 지침 파일 `~/.codex/AGE
 
 | 경로       | 트리거                          | 파이프라인                                          |
 | ---------- | ------------------------------- | ---------------------------------------------------- |
-| **DEBUG**  | 버그·에러·예상치 못한 동작      | GOAL.md → systematic-debugging → verification         |
-| **SIMPLE** | 파일 1–2개, 설계 불필요, 10분 내 | GOAL.md → TDD → verification                          |
+| **DEBUG**  | 버그·에러·예상치 못한 동작      | 성공 기준 → systematic-debugging → verification       |
+| **SIMPLE** | 파일 1–2개, 설계 불필요, 10분 내 | 성공 기준 → TDD → verification                        |
 | **FULL**   | 신규 기능, 복잡한 변경          | brainstorming → planning → 병렬 개발 → 4종 병렬 리뷰  |
 
 FULL 경로는 5단계 멀티에이전트 파이프라인: brainstorming 에이전트가 설계 문서를 작성하고(사용자 승인 게이트), planning 에이전트가 TDD 태스크 스펙으로 분해하며, developer 에이전트들이 그룹 단위로 병렬 구현하고, 리뷰 오케스트레이터가 최대 4개 리뷰 축 — 아키텍처·성능·스타일 리뷰어와 네이티브 `/security-review`(실행 불가 시 보안 리뷰어 에이전트로 대체) — 을 변경 규모·내용에 맞춰 골라(코드 변경이면 보안·스타일 기본, 대규모·전체 리뷰 요청이면 4축, 문서 전용이면 생략) 병렬 실행해 결과를 통합하고 issue-fixer를 병렬 파견함.
 
 ## 핵심 구성
 
-- **스킬 22개, 전부 `/my-poor-ai:{이름}`으로 호출 가능** — 프로세스 스킬 18개(TDD, 체계적 디버깅, 브레인스토밍, 플랜 작성, 코드 리뷰, 서브에이전트 주도 실행, 문서 동기화, 문서 라벨링, 워크트리 격리, 스킬 작성법)와 커맨드 4개(진입점 `my-poor-ai`, `code-review`, `roles`, `codex-setup`). 프로세스 스킬은 요청이 맞으면 Claude가 자동 로드하며, 프로젝트 외부에 기록하는 `codex-setup`은 `disable-model-invocation`으로 사용자만 시작할 수 있음
+- **스킬 18개, 전부 `/my-poor-ai:{이름}`으로 호출 가능** — 프로세스 스킬 15개(TDD, 체계적 디버깅, 브레인스토밍, 플랜 작성, 코드 리뷰, 서브에이전트 주도 실행, 문서 동기화, 문서 라벨링, 워크트리 격리)와 커맨드 3개(진입점 `my-poor-ai`, `code-review`, `codex-setup`). 프로세스 스킬은 요청이 맞으면 Claude가 자동 로드하며, 프로젝트 외부에 기록하는 `codex-setup`은 `disable-model-invocation`으로 사용자만 시작할 수 있음
 - **서브에이전트 16개** — project-context 캡처, docs-suite 5개, 리뷰 그룹 6개, subagent-driven 플로우 4개; 각각 단일 책임과 명시적 입출력 계약 보유 (`AGENTS.md` 참조)
-- **세션 인계** — spec/phase 완료 시 `HANDOFF.md`에 서술형 맥락을 기록해 새 세션이 파이프라인 중간부터 이어받음; `GOAL.md`는 목표·성공 기준을 완료 게이트로 추적
-- **멀티플랫폼** — Claude Code 우선; Codex용 에이전트 정의 자동 생성(`.codex/agents/`), Copilot CLI·Gemini CLI 도구 매핑 (Copilot·Gemini·Cursor 매핑은 2026-07 기준이며 현행 릴리스에서 미검증)
-
-## 역할 프리셋
-
-어떤 스킬로 시작할지 모르겠다면 `/my-poor-ai:roles`가 역할을 스킬 번들로 매핑함:
-
-| 역할          | 번들                                                                 |
-| ------------- | -------------------------------------------------------------------- |
-| **Architect** | brainstorming → writing-plans → socratic-plan-review                  |
-| **Builder**   | test-driven-development → subagent-driven-development → finishing     |
-| **Debugger**  | systematic-debugging → verification-before-completion                 |
-| **Reviewer**  | requesting-code-review / receiving-code-review / `/my-poor-ai:code-review` + 네이티브 `/code-review` |
+- **세션 인계** — spec/phase 완료 시 `HANDOFF.md`에 서술형 맥락을 기록해 새 세션이 파이프라인 중간부터 이어받음; 착수 시 명시한 목표·성공 기준은 완료 게이트로 대조하며, 세션을 넘기는 작업만 `GOAL.md`에 기록
+- **Claude Code·Codex** — Claude Code 우선; Codex용 에이전트 정의 자동 생성(`.codex/agents/`), 도구 매핑은 `skills/using-my-poor-ai/references/codex-tools.md`
 
 ## `/my-poor-ai:code-review`와 번들 `/code-review`의 차이
 
@@ -133,8 +121,8 @@ my-poor-ai/
 ├── .claude-plugin/        # 마켓플레이스 + 플러그인 매니페스트
 ├── .codex/agents/         # Codex용 에이전트 정의 자동 생성물 (수동 편집 금지)
 ├── agents/                # 서브에이전트 정의 16개 (단일 소스)
-├── hooks/                 # SessionStart 훅 (Claude Code; Cursor 매핑 미검증)
-├── skills/                # 스킬 디렉토리 22개 (프로세스 18 + 커맨드 4)
+├── hooks/                 # SessionStart 훅 (Claude Code)
+├── skills/                # 스킬 디렉토리 18개 (프로세스 15 + 커맨드 3)
 ├── scripts/               # CI 검증기 + Codex 미러 생성기
 ├── evals/                 # claude plugin eval 스위트 (트리거 · 지식 · 압박)
 ├── tests/                 # 픽스처·다중 턴 셸 러너 + 시나리오 기록
@@ -169,7 +157,7 @@ my-poor-ai는 순수 지침이라 외부 연동을 내장하지 않음. [docs/re
 
 ## 기여
 
-이슈와 PR을 환영함 — [CONTRIBUTING.md](CONTRIBUTING.md) 참조. 모든 변경은 CI 검증기를 통과해야 하고, 스킬 변경은 행동 압박 테스트가 필요함 (`skills/writing-skills/` 참조).
+이슈와 PR을 환영함 — [CONTRIBUTING.md](CONTRIBUTING.md) 참조. 모든 변경은 CI 검증기를 통과해야 하고, 스킬 변경은 행동 압박 테스트가 필요함 (`.claude/skills/writing-skills/` 참조).
 
 ## 라이선스
 
