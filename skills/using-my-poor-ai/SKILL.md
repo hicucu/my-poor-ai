@@ -8,38 +8,24 @@ description: Use at the start of every conversation, and when deciding which ski
 </SUBAGENT-STOP>
 
 <EXTREMELY-IMPORTANT>
-현재 작업에 어떤 스킬이 적용될 가능성이 1%라도 있다면, 반드시 해당 스킬을 호출해야 함.
-
-스킬이 작업에 해당된다면 선택의 여지가 없음. 반드시 사용해야 함.
-
-이것은 협상 불가임. 선택 사항이 아님. 스스로 합리화하여 빠져나갈 수 없음.
+현재 작업에 어떤 스킬이 적용될 가능성이 1%라도 있다면, 해당 스킬을 호출해 확인함.
 </EXTREMELY-IMPORTANT>
 
 ## 지침 우선순위
 
 my-poor-ai 스킬은 기본 시스템 프롬프트 동작을 재정의하지만, **사용자 지침이 항상 최우선임**:
 
-1. **사용자의 명시적 지침** (CLAUDE.md, GEMINI.md, AGENTS.md, 직접 요청) — 최고 우선순위
+1. **사용자의 명시적 지침** (CLAUDE.md, AGENTS.md, 직접 요청) — 최고 우선순위
 2. **my-poor-ai 스킬** — 충돌 시 기본 시스템 동작 재정의
 3. **기본 시스템 프롬프트** — 최저 우선순위
 
-CLAUDE.md, GEMINI.md, AGENTS.md에 "TDD 사용 금지"라고 명시되어 있고 스킬이 "항상 TDD 사용"을 요구하면, 사용자 지침을 따름. 사용자가 주도권을 가짐.
+CLAUDE.md, AGENTS.md에 "TDD 사용 금지"라고 명시되어 있고 스킬이 "항상 TDD 사용"을 요구하면, 사용자 지침을 따름. 사용자가 주도권을 가짐.
 
 ## 스킬 접근 방법
 
 **Claude Code에서:** `Skill` 도구를 사용함. 스킬을 호출하면 해당 내용이 로드되어 제공됨 — 그대로 따름. 스킬 파일에 Read 도구를 사용하지 않음.
 
-**Copilot CLI에서:** `skill` 도구를 사용함. 스킬은 설치된 플러그인에서 자동으로 검색됨. `skill` 도구는 Claude Code의 `Skill` 도구와 동일하게 작동함.
-
-**Gemini CLI에서:** 스킬은 `activate_skill` 도구로 활성화됨. Gemini는 세션 시작 시 스킬 메타데이터를 로드하고, 요청 시 전체 내용을 활성화함.
-
-**다른 환경에서:** 스킬이 로드되는 방법은 해당 플랫폼 문서를 확인함.
-
-> Copilot CLI·Gemini CLI 항목은 2026-07 기준이며 현행 릴리스에서 미검증임 — 다르면 플랫폼 문서를 우선함.
-
-## 플랫폼 적응
-
-스킬은 Claude Code 도구 이름을 사용함. 비 CC 플랫폼의 경우: 도구 매핑은 `references/copilot-tools.md` (Copilot CLI), `references/codex-tools.md` (Codex), `references/gemini-tools.md` (Gemini CLI)를 참조함.
+**Codex에서:** 도구 매핑은 `references/codex-tools.md`를 참조함.
 
 # 스킬 사용법
 
@@ -84,15 +70,15 @@ digraph request_dispatch {
 - 요구사항 모호 또는 접근법 선택 필요
 - 외부 의존성 추가
 
-### 작업 목표 추적 (GOAL.md 소프트 게이트)
+### 작업 목표·성공 기준
 
-SIMPLE·DEBUG 경로 진입 직후, 작업의 목표와 성공 기준(디버깅 경로의 경우 버그 증상·수정 완료 기준)을 `_workspaces/{branch-slug}/GOAL.md`에 기록함. 목표(왜/완료 기준)와 작업 추적(지금 무엇을 — 작업 추적 도구가 있으면 그 도구, 없으면 응답 내 체크리스트)의 역할을 분리함.
+SIMPLE·DEBUG 경로 진입 직후, 작업의 목표와 성공 기준(디버깅 경로의 경우 버그 증상·수정 완료 기준)을 응답에 명시함. 목표(왜/완료 기준)와 작업 추적(지금 무엇을 — 작업 추적 도구가 있으면 그 도구, 없으면 응답 내 체크리스트)의 역할을 분리함.
 
-**소프트 게이트**: 작성이 기본이며 생략은 예외임. 결과가 자명하고 별도 검증이 불필요한 작업(예: 오타 수정)만 생략을 허용함 — 분량이 적어도 동작·결과가 바뀌는 수정(예: 한 줄짜리 버그 수정)은 작성함. 착수 자체를 막는 하드 게이트는 아님.
+**생략**: 결과가 자명하고 별도 검증이 불필요한 작업(예: 오타 수정)만 생략함 — 분량이 적어도 동작·결과가 바뀌는 수정(예: 한 줄짜리 버그 수정)은 명시함.
 
-**FULL 경로는 제외**: `design.md`가 이미 목표와 성공 기준을 담으므로 GOAL.md를 따로 만들지 않음.
+**파일 기록**: 작업이 세션을 넘길 때만 `_workspaces/{branch-slug}/GOAL.md`에 기록함 — 응답 안의 기준은 다음 세션에 남지 않기 때문임. FULL 경로는 `design.md`가 목표와 성공 기준을 담으므로 GOAL.md를 따로 만들지 않음.
 
-GOAL.md 포맷:
+GOAL.md 포맷 (파일로 기록할 때):
 
 ```markdown
 # 목표
@@ -111,9 +97,9 @@ GOAL.md 포맷:
 
 **단순 경로:**
 
-1. **GOAL.md 작성** — 목표·성공 기준을 `_workspaces/{branch-slug}/GOAL.md`에 기록 (결과가 자명하고 별도 검증이 불필요한 작업만 생략, 소프트 게이트)
+1. **목표·성공 기준 명시** — 응답에 명시 (세션을 넘기면 `GOAL.md`에 기록, 결과가 자명한 작업은 생략)
 2. `my-poor-ai:test-driven-development` — RED-GREEN-REFACTOR 사이클로 직접 구현
-3. `my-poor-ai:verification-before-completion` — 완료 전 실제 동작 검증 (GOAL.md 성공 기준 대조 포함)
+3. `my-poor-ai:verification-before-completion` — 완료 전 실제 동작 검증 (성공 기준 대조 포함)
 
 **사소한 수정 예외**: 결과가 자명하고 동작이 바뀌지 않는 수정(문구·오타·설정값 교체)은 TDD 없이 바로 고치고 결과를 확인함. 동작이 바뀌는 수정은 한 줄이어도 단순 경로 절차를 따름.
 
@@ -217,9 +203,9 @@ Claude Code에서는 위 에이전트 체인이 복잡 경로의 정본임. 다�
 
 **디버깅 경로:**
 
-1. **GOAL.md 작성** — 버그 증상·수정 완료 기준을 `_workspaces/{branch-slug}/GOAL.md`에 기록 (결과가 자명하고 별도 검증이 불필요한 작업만 생략, 소프트 게이트)
+1. **목표·성공 기준 명시** — 버그 증상·수정 완료 기준을 응답에 명시 (세션을 넘기면 `GOAL.md`에 기록)
 2. `my-poor-ai:systematic-debugging` — 근본 원인 4단계 분석
-3. `my-poor-ai:verification-before-completion` — 수정 검증 (GOAL.md 성공 기준 대조 포함)
+3. `my-poor-ai:verification-before-completion` — 수정 검증 (성공 기준 대조 포함)
 
 ---
 
@@ -230,9 +216,6 @@ Claude Code에서는 위 에이전트 체인이 복잡 경로의 정본임. 다�
 ```dot
 digraph skill_flow {
     "사용자 메시지 수신" [shape=doublecircle];
-    "EnterPlanMode 직전인가?" [shape=doublecircle];
-    "이미 brainstorming 했는가?" [shape=diamond];
-    "brainstorming 스킬 호출" [shape=box];
     "적용 가능한 스킬이 있는가?" [shape=diamond];
     "Skill 도구 호출" [shape=box];
     "안내: '[목적]을 위해 [스킬] 사용'" [shape=box];
@@ -240,11 +223,6 @@ digraph skill_flow {
     "항목별로 할 일 생성 (작업 추적 도구 또는 체크리스트)" [shape=box];
     "스킬을 정확히 따름" [shape=box];
     "응답 (명확화 질문 포함)" [shape=doublecircle];
-
-    "EnterPlanMode 직전인가?" -> "이미 brainstorming 했는가?";
-    "이미 brainstorming 했는가?" -> "brainstorming 스킬 호출" [label="아니오"];
-    "이미 brainstorming 했는가?" -> "적용 가능한 스킬이 있는가?" [label="예"];
-    "brainstorming 스킬 호출" -> "적용 가능한 스킬이 있는가?";
 
     "사용자 메시지 수신" -> "적용 가능한 스킬이 있는가?";
     "적용 가능한 스킬이 있는가?" -> "Skill 도구 호출" [label="예, 1%라도"];

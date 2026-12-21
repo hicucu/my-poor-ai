@@ -1,6 +1,6 @@
 ---
 name: sync-docs-from-diff
-description: "Analyzes the commits and diff from the develop (or specified base) branch up to the current branch to synchronize README.md / ./docs/ / inline documentation (*.md) near the changed code. Operates in review-then-apply mode — shows the proposed changes for each file and applies them after user approval. Trigger phrases: \"update docs compared to develop\", \"reflect branch changes in README/docs\", \"update documentation to match committed changes\", \"sync docs with this PR's changes\", \"docs sync\", and follow-up requests (\"redo just the docs part\", \"re-run README only\", \"restart from analysis\", \"re-run the validator only\"). Does not trigger for simple README writing, creating new documents, or change requests written without a diff."
+description: "Analyzes the commits and diff from the develop (or specified base) branch up to the current branch to synchronize README.md / ./docs/ / inline documentation (*.md) near the changed code. Operates in review-then-apply mode — shows the proposed changes for each file and applies them after user approval. Use when the user asks to bring documentation in line with committed branch changes, or to re-run part of an earlier docs sync. Does not trigger for simple README writing, creating new documents, or change requests written without a diff."
 argument-hint: "[base-branch]"
 ---
 

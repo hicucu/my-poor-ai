@@ -1,6 +1,6 @@
 # 스킬 개발 프로세스
 
-신규 스킬 작성부터 테스트 자산화까지의 표준 절차. 2026-07 `which-way-should-i-go` 개발·`socratic-plan-review` 점검 사례를 기반으로 정리함. `skills/writing-skills/SKILL.md`의 TDD 방법론을 실제 개발 흐름으로 구체화한 문서임.
+신규 스킬 작성부터 테스트 자산화까지의 표준 절차. 2026-07 `which-way-should-i-go` 개발·`socratic-plan-review`(이후 제거됨) 점검 사례를 기반으로 정리함. `.claude/skills/writing-skills/SKILL.md`의 TDD 방법론을 실제 개발 흐름으로 구체화한 문서임.
 
 ## 전체 흐름
 

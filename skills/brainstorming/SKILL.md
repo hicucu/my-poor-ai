@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: "Must be used before any creative work such as creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements, and design before implementation."
+description: "Use when the user wants to shape a design through dialogue before implementation, or when running the complex (FULL) path on a platform without the plugin agents. Explores user intent, requirements, and design before implementation."
 ---
 
 # 아이디어를 설계로 발전시키는 Brainstorming
@@ -10,12 +10,12 @@ description: "Must be used before any creative work such as creating features, b
 현재 프로젝트 맥락을 먼저 파악한 다음, 아이디어를 다듬기 위해 질문을 하나씩 제시함. 무엇을 만들지 이해한 후 설계를 제안하고 사용자 승인을 받음.
 
 <HARD-GATE>
-설계를 제시하고 사용자가 승인할 때까지 구현 스킬 호출, 코드 작성, 프로젝트 스캐폴딩, 또는 어떠한 구현 행동도 하지 않음. 이는 단순해 보이는 프로젝트를 포함한 모든 프로젝트에 적용됨.
+설계를 제시하고 사용자가 승인할 때까지 구현 스킬 호출, 코드 작성, 프로젝트 스캐폴딩, 또는 어떠한 구현 행동도 하지 않음. 이 스킬이 호출된 작업에는 단순해 보여도 적용됨. 이 스킬을 거칠지는 라우터의 경로 분류(SIMPLE·사소한 수정 예외)가 정함.
 </HARD-GATE>
 
 ## 안티패턴: "이건 너무 간단해서 설계가 필요 없어"
 
-모든 프로젝트는 이 과정을 거침. 할 일 목록, 단일 함수 유틸리티, 설정 변경 — 모두 해당됨. "단순한" 프로젝트야말로 검토되지 않은 가정이 가장 많은 낭비를 초래하는 곳임. 설계는 짧아도 됨(정말 단순한 프로젝트는 몇 문장으로 충분), 하지만 반드시 제시하고 승인을 받아야 함.
+이 스킬에 들어온 작업은 모두 이 과정을 거침. 할 일 목록, 단일 함수 유틸리티 — 모두 해당됨. "단순한" 프로젝트야말로 검토되지 않은 가정이 가장 많은 낭비를 초래하는 곳임. 설계는 짧아도 됨(정말 단순한 프로젝트는 몇 문장으로 충분), 하지만 반드시 제시하고 승인을 받아야 함.
 
 ## 체크리스트
 

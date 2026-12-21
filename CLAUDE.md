@@ -82,7 +82,7 @@ skills는 단순한 문서가 아니라 에이전트 동작을 형성하는 코�
 
 ```
 my-poor-ai/
-├── skills/               # 개별 skill 디렉토리 (22개 = 프로세스 18 + 커맨드 4)
+├── skills/               # 개별 skill 디렉토리 (18개 = 프로세스 15 + 커맨드 3)
 │   │
 │   │ ── 프로세스 스킬 (요청 내용에 따라 Claude가 자동 로드) ──
 │   ├── brainstorming/
@@ -96,21 +96,18 @@ my-poor-ai/
 │   ├── receiving-code-review/
 │   ├── dispatching-parallel-agents/
 │   ├── finishing-a-development-branch/
-│   ├── preventing-github-actions-loops/
 │   ├── using-git-worktrees/
-│   ├── writing-skills/
 │   ├── using-my-poor-ai/
-│   ├── socratic-plan-review/
 │   ├── sync-docs-from-diff/
 │   ├── doc-labeling-rules/
 │   │
 │   │ ── 커맨드 (사용자가 /my-poor-ai:{이름}으로 호출) ──
 │   ├── my-poor-ai/          # 진입점 — 요청을 파이프라인으로 라우팅
-│   ├── roles/               # 역할 프리셋
 │   ├── code-review/         # 아키텍처·성능 축 + 네이티브 /security-review
 │   └── codex-setup/         # Codex 에이전트 등록 (자동 발동 차단)
 ├── agents/               # 서브에이전트 (16개: project-context + docs-suite 5 + 리뷰 그룹 6 + subagent-driven 플로우 4) — AGENTS.md 참조
 ├── hooks/                # Claude Code hooks
+├── .claude/skills/writing-skills/  # 저장소 기여자용 스킬 작성 가이드 (플러그인 배포 대상 아님)
 ├── README.md
 ├── AGENTS.md             # 에이전트 명세
 ├── CLAUDE.md             # 이 파일
@@ -135,5 +132,5 @@ my-poor-ai/
 ## 참고
 
 - 라이선스 및 컨셉 차용 출처 고지: LICENSE / NOTICE 참조
-- Skill 작성 가이드: `skills/writing-skills/SKILL.md`
+- Skill 작성 가이드: `.claude/skills/writing-skills/SKILL.md`
 - 전역 AI 동작 지침: `~/.claude/AI_BEHAVIOR.md`

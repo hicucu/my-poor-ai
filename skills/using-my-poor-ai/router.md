@@ -6,7 +6,7 @@
 
 ## 지침 우선순위
 
-1. **사용자의 명시적 지침** (CLAUDE.md, AGENTS.md, GEMINI.md, 직접 요청) — 최우선
+1. **사용자의 명시적 지침** (CLAUDE.md, AGENTS.md, 직접 요청) — 최우선
 2. **my-poor-ai 스킬** — 충돌 시 기본 시스템 동작 재정의
 3. **기본 시스템 프롬프트** — 최저
 
@@ -42,8 +42,8 @@
 
 | 경로 | 첫 단계 | 그다음 |
 | --- | --- | --- |
-| **DEBUG** | GOAL.md 작성 | `my-poor-ai:systematic-debugging` → `my-poor-ai:verification-before-completion` |
-| **SIMPLE** | GOAL.md 작성 | `my-poor-ai:test-driven-development` → `my-poor-ai:verification-before-completion` |
+| **DEBUG** | 목표·성공 기준 명시 | `my-poor-ai:systematic-debugging` → `my-poor-ai:verification-before-completion` |
+| **SIMPLE** | 목표·성공 기준 명시 | `my-poor-ai:test-driven-development` → `my-poor-ai:verification-before-completion` |
 | **FULL** | `project-context` (Phase 0, 24h 캐시) | `brainstorming-agent` → 사용자 승인 → `planning-agent` → `developer-agent` → `review-agent` → `finishing-a-development-branch` |
 
 **사소한 수정 예외**: 결과가 자명하고 동작이 바뀌지 않는 수정(문구·오타·설정값 교체)은 TDD 없이 바로 고치고 결과를 확인함. 동작이 바뀌는 수정은 한 줄이어도 SIMPLE 절차를 따름.
@@ -52,13 +52,13 @@
 
 에이전트는 `my-poor-ai:` 접두사로 네임스페이스됨 (`subagent_type="my-poor-ai:brainstorming-agent"`). 접두사가 해소되지 않는 환경에서만 bare name 사용.
 
-## GOAL.md 소프트 게이트
+## 목표·성공 기준
 
-SIMPLE·DEBUG 진입 직후 목표와 성공 기준을 `_workspaces/{branch-slug}/GOAL.md`에 기록함.
+SIMPLE·DEBUG 진입 직후 목표(1~3줄)와 성공 기준을 응답에 명시함. 완료 검증 때 이 기준과 대조함.
 
-- 작성이 기본, 생략은 예외 — **결과가 자명하고 별도 검증이 불필요한 작업(예: 오타 수정)만** 생략
-- 분량이 적어도 동작·결과가 바뀌는 수정(한 줄짜리 버그 수정 포함)은 작성
 - 성공 기준은 명령·관찰로 참/거짓을 가릴 수 있게 구체적으로 씀
+- 생략은 결과가 자명하고 별도 검증이 불필요한 작업(예: 오타 수정)만
+- 작업이 세션을 넘길 때만 `_workspaces/{branch-slug}/GOAL.md`에 기록함 — 응답 안의 기준은 다음 세션에 남지 않기 때문임
 - **FULL은 제외** — `design.md`가 목표와 성공 기준을 담음
 
 ## 이어서·계속

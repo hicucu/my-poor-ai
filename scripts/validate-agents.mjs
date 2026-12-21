@@ -19,7 +19,7 @@ import { join } from 'path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 
-// 모델 별칭 + 풀 모델 ID(claude-opus-5 등). 별칭만 허용하면 특정 버전 고정이 불가능하다.
+// 모델 별칭 + 풀 모델 ID(`claude-<급>-<버전>` 형식). 별칭만 허용하면 특정 버전 고정이 불가능하다.
 const MODEL_ALIASES = new Set(['haiku', 'sonnet', 'opus', 'fable', 'inherit']);
 const MODEL_ID = /^claude-[a-z0-9][a-z0-9.-]*$/;
 
@@ -266,9 +266,9 @@ for (const rel of allMd) {
 }
 
 // ---------- 5. hooks 매니페스트 → 스크립트 실재 ----------
-// hooks.json/hooks-cursor.json이 참조하는 hooks/ 스크립트가 실제로 존재해야 함 —
+// hooks.json이 참조하는 hooks/ 스크립트가 실제로 존재해야 함 —
 // 고아 훅 래퍼·깨진 진입점 재발 방지.
-for (const manifest of ['hooks/hooks.json', 'hooks/hooks-cursor.json']) {
+for (const manifest of ['hooks/hooks.json']) {
   if (!existsSync(join(ROOT, manifest))) continue;
   const text = readFileSync(join(ROOT, manifest), 'utf8');
   for (const m of text.matchAll(/([A-Za-z0-9_-]+\.(?:mjs|sh|cmd))|(?:hooks\/)([A-Za-z0-9_-]+)(?=["' ])/g)) {
